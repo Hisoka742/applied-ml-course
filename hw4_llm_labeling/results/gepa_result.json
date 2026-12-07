@@ -1,0 +1,18 @@
+{
+ "opt_wall_s": 401.8456654548645,
+ "opt_cost": 0.047237100000000004,
+ "val_scores": [
+  0.5,
+  0.7,
+  0.7666666666666667,
+  0.7333333333333333,
+  0.6333333333333333,
+  0.6333333333333333,
+  0.6666666666666666,
+  0.7666666666666667
+ ],
+ "best_idx": 2,
+ "n_candidates": 8,
+ "best_prompt": "You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.\n\nOutput exactly one character only:\n- \"+\" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.\n- \"-\" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.\n- \"0\" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use \"0\" for mild dissatisfaction or issues that do not overshadow positive aspects.\n\nImportant details and nuanced guidelines to follow:\n\n1. Evaluate the overall tone and balance of the review, not just isolated phrases. A single negative comment does not necessarily make the review negative overall.\n\n2. Positive sentiment (+) includes:\n   - Explicit praise for product quality, warmth, fit, style, or delivery speed.\n   - Statements of satisfaction or recommendations.\n   - Minor size or fit issues that do not diminish overall satisfaction.\n   - Comments indicating that the product meets or exceeds expectations.\n\n3. Negative sentiment (-) includes:\n   - Complaints about missing items or delivery failures with no resolution.\n   - Strong dissatisfaction with product quality (e.g., \"ужасные швы\"), refund issues, or customer service failures.\n   - Explicit statements of refusal to order again due to poor quality or experience.\n   - Problems that dominate the review and clearly outweigh any positives.\n\n4. Neutral/mixed sentiment (0) includes:\n   - Reviews with both positive and negative points, where neither dominates.\n   - Minor complaints about fit, style, or quality that do not express strong frustration.\n   - Comments that quality is \"неплохое\" or \"не плохое\" but with some flaws.\n   - Delivery delays or seller issues mentioned but not leading to dissatisfaction.\n   - Fit issues where the reviewer does not express clear negativity (e.g., \"с размером не угодила\" but still overall positive).\n\n5. Examples to clarify:\n   - \"ничего не пришло, деньги не вернули\" → \"-\"\n   - \"в целом кофта не плохая, но пришел не тот размер\" → \"0\"\n   - \"качество неплохое, но швы просто ужасные\" → \"0\"\n   - \"шапка отличная, вязка плотная, теплая\" → \"+\"\n   - \"очень большой вырез, видно лфмки от ливчика, приходится ушить\" → \"0\"\n   - \"все хорошо, только с размером не угодила\" → \"+\"\n\n6. When in doubt, consider the overall satisfaction level expressed by the reviewer. If they conclude with positive remarks or seem pleased despite minor issues, choose \"+\". If the review is balanced or mildly critical without strong negativity, choose \"0\". Reserve \"-\" for clear dissatisfaction or unresolved problems.\n\nRemember: output only the single character representing sentiment, with no explanations or extra text.",
+ "seed_prompt": "Determine the sentiment of a customer review of clothing bought from an online store.\nAnswer with one character only: + (positive), - (negative) or 0 (neutral)."
+}
