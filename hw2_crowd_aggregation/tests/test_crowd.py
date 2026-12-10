@@ -9,7 +9,8 @@ from crowd.aggregation import (
     majority_vote,
     weighted_majority_vote,
 )
-from crowd.simulation import CrowdConfig, generate_crowd_dataset, with_spammer_share
+from crowd.explanation import compare_with_majority, disagreement_summary, task_evidence, task_posterior
+from crowd.simulation import CLASS_NAMES, CrowdConfig, generate_crowd_dataset, with_spammer_share
 from crowd.statistics import gini_coefficient, krippendorff_alpha_nominal, pairwise_agreement
 
 
@@ -104,3 +105,35 @@ def test_dawid_skene_beats_majority_vote_with_many_spammers() -> None:
 
     assert ds_accuracy > mv_accuracy
     assert np.all(np.diff(result.log_likelihoods) > -1e-6)
+
+
+def test_explanation_of_dawid_skene_decisions_is_consistent() -> None:
+    config = with_spammer_share(CrowdConfig(n_tasks=600, n_workers=60, seed=3), 0.4)
+    dataset = generate_crowd_dataset(config)
+    labels = dataset.labels
+    truth = dataset.tasks.set_index("task")["true_label"]
+    result = DawidSkene(n_classes=3).fit(labels)
+    majority = majority_vote(labels, 3)
+
+    disagreements = compare_with_majority(labels, majority, result, truth)
+    assert len(disagreements) == int((majority != result.labels).sum())
+    assert disagreements["ds_posterior"].between(0.0, 1.0).all()
+    np.testing.assert_allclose(
+        disagreements["ds_log_odds"], disagreements["prior_log_odds"] + disagreements["answers_log_odds"]
+    )
+
+    summary = disagreement_summary(disagreements)
+    assert summary.loc["all", "n_tasks"] == len(disagreements)
+    assert summary.drop(index="all")["n_tasks"].sum() == len(disagreements)
+
+    task = int(disagreements.index[0])
+    row = disagreements.loc[task]
+    evidence = task_evidence(labels, result, task, CLASS_NAMES)
+    ds_name, mv_name = CLASS_NAMES[row["ds_label"]], CLASS_NAMES[row["mv_label"]]
+    answers_log_odds = np.log(evidence[f"P(answer | {ds_name})"] / evidence[f"P(answer | {mv_name})"]).sum()
+    assert answers_log_odds == pytest.approx(row["answers_log_odds"])
+
+    posterior = task_posterior(labels, result, task, CLASS_NAMES)
+    np.testing.assert_allclose(posterior.sum(axis=1), 1.0)
+    expected = posterior.loc["class prior"] * posterior.loc["likelihood of answers (normalized)"]
+    np.testing.assert_allclose(posterior.loc["posterior"], expected / expected.sum())

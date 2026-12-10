@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
@@ -30,6 +31,22 @@ def plot_confusion_matrices(
         )
         ax.set_title(method)
         ax.tick_params(axis="x", labelrotation=45)
+    figure.tight_layout()
+    return figure
+
+
+def plot_worker_confusions(
+    confusions: Sequence[np.ndarray], titles: Sequence[str], class_names: Sequence[str]
+) -> Figure:
+    """Worker confusion matrices ``P(answer | true class)`` in one row of subplots."""
+    figure, axes = plt.subplots(1, len(confusions), figsize=(2.6 * len(confusions), 2.8), squeeze=False)
+    for ax, confusion, title in zip(axes[0], confusions, titles, strict=True):
+        ConfusionMatrixDisplay(confusion, display_labels=[name[:3] for name in class_names]).plot(
+            values_format=".2f", colorbar=False, cmap="Blues", ax=ax, im_kw={"vmin": 0.0, "vmax": 1.0}
+        )
+        ax.set_title(title, fontsize=9)
+        ax.set_xlabel("answer")
+        ax.set_ylabel("true class")
     figure.tight_layout()
     return figure
 
