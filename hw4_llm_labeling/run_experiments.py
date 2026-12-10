@@ -1,5 +1,5 @@
 """All experiments of HW4. Usage: python run_experiments.py [stage ...]
-Stages: ladder, batch, models, cache, extras, all.  Results -> results/runs.json, results/preds/."""
+Stages: ladder, batch, models, yandex, cache, extras, all.  Results -> results/runs.json, results/preds/."""
 from __future__ import annotations
 
 import sys
@@ -87,6 +87,27 @@ def models():
                 user="Reviews:", batch=25, workers=3, fallback=True, note=f"{tier}; guideline+few-shot, batch 25"), TEST)
 
 
+# Yandex models are not on OpenRouter. The open-weights YandexGPT-5-Lite-8B (Q4_K_M GGUF from
+# huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct-GGUF) runs locally in Ollama, registered with
+# ollama/Modelfile.yandexgpt: `ollama create yandexgpt-5-lite-8b -f ollama/Modelfile.yandexgpt`. Cloud YandexGPT Lite/Pro can be added
+# as ("yandex-cloud/yandexgpt-lite", ...) given YC_API_KEY + YC_FOLDER_ID (see hwlab/llm.py).
+YANDEX = [
+    ("ollama/yandexgpt-5-lite-8b", "YandexGPT-5-Lite-8B open weights, Q4, local CPU"),
+]
+
+
+def yandex(only: str | None = None):
+    """Instructor request: the same grid run for Yandex models (not on OpenRouter)."""
+    for m, desc in YANDEX:
+        if only and only not in m:
+            continue
+        short = "yandexgpt-5-lite-8b-local" if m.startswith("ollama/") else m.split("/")[1]
+        run(Cfg(f"30_{short}", "model:yandex", model=m,
+                system=SYS_GUIDE_FEW.replace(P.ANSWER_CODE_EN, P.BATCH_FORMAT_LINES),
+                user="Reviews:", batch=25, workers=1 if m.startswith("ollama/") else 3, fallback=True,
+                note=f"{desc}; guideline+few-shot, batch 25"), TEST)
+
+
 def cache():
     """Provider-side prompt caching: long static prefix (guideline + 30 shots) then the review.
     Run twice without the local disk cache; the 2nd pass should hit the provider cache."""
@@ -155,7 +176,7 @@ def cascade():
 
 if __name__ == "__main__":
     stages = sys.argv[1:] or ["all"]
-    for st in ["ladder", "batch", "models", "cache", "extras"]:
+    for st in ["ladder", "batch", "models", "yandex", "cache", "extras"]:
         if st in stages or "all" in stages:
             print(f"=== {st} ===")
             globals()[st]()

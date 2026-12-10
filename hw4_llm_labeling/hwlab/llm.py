@@ -1,6 +1,8 @@
-"""Thin OpenRouter client: one call = one logged record (tokens, cost, latency, cache hits).
+"""Thin chat client (OpenRouter, Yandex Cloud AI Studio, local Ollama): one call = one logged record (tokens, cost, latency, cache hits).
 
-The API key is read from the OPENROUTER_API_KEY environment variable only.
+Keys are read from environment variables only: OPENROUTER_API_KEY; for models named
+"yandex-cloud/<model>" YC_API_KEY + YC_FOLDER_ID (OpenAI-compatible Yandex endpoint);
+"ollama/<model>" goes to a local Ollama server (free, cost 0).
 Responses are cached on disk (results/cache.jsonl) so re-running the notebook/scripts
 does not spend money again; pass use_cache=False for timing/caching experiments.
 """
@@ -24,6 +26,11 @@ LEDGER_PATH = RESULTS / "calls.jsonl"
 
 _lock = threading.Lock()
 _client: OpenAI | None = None
+_clients: dict[str, OpenAI] = {}
+# Yandex Cloud bills in roubles per 1000 tokens (input and output alike, sync mode, VAT incl.);
+# converted at a fixed rate so the cost is comparable with OpenRouter dollars.
+RUB_PER_USD = 80.0
+YC_RUB_PER_1K = {"yandexgpt-lite": 0.20, "yandexgpt": 0.40}
 _cache: dict[str, dict] | None = None
 
 
@@ -37,6 +44,35 @@ def client() -> OpenAI:
             max_retries=0,  # retries are handled (and counted) below
         )
     return _client
+
+
+def _env(name: str) -> str:
+    v = os.environ.get(name)
+    if not v and os.name == "nt":  # set with `setx` after this shell started: read the user registry
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+                v = winreg.QueryValueEx(k, name)[0]
+        except OSError:
+            v = None
+    if not v:
+        raise KeyError(f"environment variable {name} is not set")
+    return v
+
+
+def route(model: str) -> tuple[OpenAI, str, bool]:
+    """-> (client, model id for that API, is_openrouter)."""
+    if model.startswith("yandex-cloud/"):
+        if "yc" not in _clients:
+            _clients["yc"] = OpenAI(base_url="https://llm.api.cloud.yandex.net/v1", api_key=_env("YC_API_KEY"),
+                                    project=_env("YC_FOLDER_ID"), timeout=120, max_retries=0)
+        name = model.split("/", 1)[1]
+        return _clients["yc"], f"gpt://{_env('YC_FOLDER_ID')}/{name}/latest", False
+    if model.startswith("ollama/"):
+        if "ollama" not in _clients:
+            _clients["ollama"] = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama", timeout=1800, max_retries=0)
+        return _clients["ollama"], model.split("/", 1)[1], False
+    return client(), model, True
 
 
 def _load_cache() -> dict[str, dict]:
@@ -87,13 +123,15 @@ def chat(
         r.from_cache = True
         return r
 
+    cl, api_model, is_or = route(model)
     extra_body = dict(params.pop("extra_body", {}) or {})
-    extra_body.setdefault("usage", {"include": True})
+    if is_or:
+        extra_body.setdefault("usage", {"include": True})
     retries, err = 0, None
     t0 = time.perf_counter()
     while True:
         try:
-            out = client().chat.completions.create(model=model, messages=messages, extra_body=extra_body, **params)
+            out = cl.chat.completions.create(model=api_model, messages=messages, extra_body=extra_body or None, **params)
             break
         except Exception as e:  # rate limits / transient provider errors
             err = f"{type(e).__name__}: {str(e)[:200]}"
@@ -118,7 +156,7 @@ def chat(
         out_tok=ud.get("completion_tokens") or 0,
         cached_tok=details.get("cached_tokens") or 0,
         reasoning_tok=cdetails.get("reasoning_tokens") or 0,
-        cost=float(ud.get("cost") or 0.0),
+        cost=float(ud.get("cost") or 0.0) if is_or else _yc_cost(model, ud),
         latency=latency,
         retries=retries,
         provider=getattr(out, "provider", None),
@@ -129,6 +167,14 @@ def chat(
             f.write(json.dumps({"key": key, "resp": cache[key]}, ensure_ascii=False) + "\n")
     _log(tag, r)
     return r
+
+
+def _yc_cost(model: str, ud: dict) -> float:
+    name = model.split("/", 1)[1]
+    if not model.startswith("yandex-cloud/"):
+        return 0.0
+    rub = YC_RUB_PER_1K.get(name.split("/")[0], 0.0) * (ud.get("total_tokens") or 0) / 1000
+    return rub / RUB_PER_USD
 
 
 def _log(tag: str, r: Resp) -> None:

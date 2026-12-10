@@ -1305,5 +1305,36 @@
   "ts": "2026-12-07 11:37:55",
   "tok_per_item": 1446.7733333333333,
   "cost_per_1k": 0.06093473333333333
+ },
+ "30_yandexgpt-5-lite-8b-local": {
+  "name": "30_yandexgpt-5-lite-8b-local",
+  "group": "model:yandex",
+  "model": "ollama/yandexgpt-5-lite-8b",
+  "note": "YandexGPT-5-Lite-8B open weights, Q4, local CPU; guideline+few-shot, batch 25",
+  "n": 150,
+  "batch": 25,
+  "acc": 0.7866666666666666,
+  "macro_f1": 0.7652010933342629,
+  "invalid": 0,
+  "requests": 8,
+  "errors": 0,
+  "retries": 0,
+  "in_tok": 8756,
+  "out_tok": 760,
+  "cached_tok": 2465,
+  "reasoning_tok": 0,
+  "cost": 0.0,
+  "wall_s": 586.6580806999991,
+  "mean_latency_s": 73.16177647499535,
+  "blocked": 0,
+  "all_cached": false,
+  "pred_dist": {
+   "neu": 32,
+   "neg": 70,
+   "pos": 48
+  },
+  "ts": "2026-12-10 15:29:53",
+  "tok_per_item": 63.44,
+  "cost_per_1k": 0.0
  }
 }

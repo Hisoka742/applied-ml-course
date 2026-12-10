@@ -1,0 +1,11 @@
+FROM ./YandexGPT-5-Lite-8B-instruct-Q4_K_M.gguf
+PARAMETER num_ctx 4096
+PARAMETER stop "</s>"
+PARAMETER stop " Пользователь:"
+TEMPLATE """<s>{{- range $i, $m := .Messages }}{{- if eq $m.Role "user" }} Пользователь: {{ if and (eq $i 1) $.System }}{{ $.System }}
+
+{{ end }}{{ $m.Content }}
+
+{{ else if eq $m.Role "assistant" }} Ассистент: {{ $m.Content }}
+
+{{ end }}{{- end }} Ассистент:[SEP]"""

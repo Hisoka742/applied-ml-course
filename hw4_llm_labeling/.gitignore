@@ -1,2 +1,3 @@
 results/gepa_run/
 __pycache__/
+ollama/*.gguf

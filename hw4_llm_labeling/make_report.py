@@ -26,10 +26,16 @@ cols = ["name", "group", "model", "batch", "acc", "macro_f1", "invalid", "reques
 df[cols].to_csv(R / "summary.csv", index=False)
 
 
+def label(m: str) -> str:
+    if m.startswith("ollama/"):
+        return "YandexGPT-5-Lite-8B\n(локально, $0)"
+    return m.split("/")[-1].replace(":free", " (free)")
+
+
 def fmt(d: pd.DataFrame) -> str:
     out = d[["name", "model", "acc", "macro_f1", "invalid", "in_tok", "out_tok", "tok_per_item",
              "cost_per_1k", "wall_s"]].copy()
-    out["model"] = out["model"].str.split("/").str[1]
+    out["model"] = out["model"].map(label).str.replace("\n", " ")
     out.columns = ["run", "model", "acc", "macro-F1", "invalid", "in tok", "out tok", "tok/item", "$ / 1k items", "time, s"]
     return out.to_markdown(index=False, floatfmt=(".3f"))
 
@@ -60,15 +66,15 @@ save(fig, "ladder.png")
 
 # 2. model price / quality
 mod = df[df.name.str.startswith("30_") & (df.invalid < df.n)].copy()
-tiers = ["tiny", "cheap", "mid", "strong"]  # free gemma: 0/150 answered (429), not plotted
-OFF = {"gemini-3.1-flash-lite": (-20, 8), "claude-haiku-5.5": (6, -11), "mistral-nemo": (6, 4), "gpt-4.1-nano": (6, -10)}
+tiers = ["tiny", "cheap", "mid", "strong", "yandex"]  # free gemma: 0/150 answered (429), not plotted
+OFF = {"YandexGPT-5-Lite-8B\n(локально, $0)": (-4, 9), "gemini-3.1-flash-lite": (-20, 8), "claude-haiku-5.5": (6, -11), "mistral-nemo": (6, 4), "gpt-4.1-nano": (6, -10)}
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
 for k, t in enumerate(tiers):
     d = mod[mod.group == f"model:{t}"]
-    x = d.cost_per_1k.clip(lower=1e-3)
+    x = d.cost_per_1k.clip(lower=1e-3)  # local model ($0) is drawn at the left edge
     ax.scatter(x, d.macro_f1, s=46, color=SERIES[k], label=t, edgecolor="white", linewidth=2, zorder=3)
     for xi, yi, m in zip(x, d.macro_f1, d.model):
-        ax.annotate(m.split("/")[1].replace(":free", " (free)"), (xi, yi), xytext=OFF.get(m.split("/")[1], (5, 3)), textcoords="offset points",
+        ax.annotate(label(m), (xi, yi), xytext=OFF.get(label(m), (5, 3)), textcoords="offset points",
                     fontsize=7.5, color=TXT)
 ax.set_xscale("log")
 ax.set_xlabel("$ за 1000 отзывов (батч 25, лог. шкала)")
