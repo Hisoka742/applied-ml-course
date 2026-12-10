@@ -1,0 +1,812 @@
+Iteration 0: Base program full valset score: 0.5 over 30 / 30 examples
+Iteration 1: Selected program 0 score: 0.5
+Iteration 1: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the sentiment expressed in the review regarding the product or the service experience.
+
+Classify the sentiment into one of three categories:
++ (positive) — if the review expresses satisfaction, praise, or positive feedback about the product quality, fit, seller responsiveness, or overall experience.
+- (negative) — if the review expresses dissatisfaction, complaints, product defects, poor fit, non-delivery, seller unresponsiveness, or any negative experience.
+0 (neutral) — if the review neither clearly praises nor complains, or expresses an ambiguous or mixed sentiment.
+
+Important details and guidelines to consider:
+- The reviews are in Russian and often include specific mentions of clothing quality (e.g., fabric quality, seams, fit), product condition (e.g., tears, holes, wrinkles), delivery issues, and seller behavior.
+- Pay attention to key phrases indicating positive or negative experience, such as "Отличное качество" (excellent quality) or "Заказ так и не пришёл" (order never arrived).
+- If the sentiment is unclear or neutral, respond with 0.
+- Your output must be exactly one character: +, -, or 0, with no additional explanation or text.
+- When multiple complaints or praises appear, the overall sentiment should reflect the dominant tone.
+- Avoid guessing or adding interpretations beyond the review text.
+
+Example approach:
+1. Read the entire review carefully.
+2. Identify sentiment keywords and the overall tone.
+3. Map the sentiment to +, -, or 0 accordingly.
+4. Output only the single character representing your classification.
+
+This task aims to quickly and accurately classify customer sentiment in Russian clothing reviews for online shopping contexts.
+Iteration 1: New subsample score 5.0 is not better than old score 5.0, skipping
+Iteration 2: Selected program 0 score: 0.5
+Iteration 2: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review with respect to the clothing or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive (expresses satisfaction, praise, or a favorable opinion),
+- "-" if the sentiment is clearly negative (expresses dissatisfaction, complaint, or a problem such as items not arriving, poor quality, or refund issues),
+- "0" if the sentiment is neutral or mixed—this includes cases where the reviewer mentions minor issues but overall is not strongly negative, or when the review contains both positive and negative remarks without a clear leaning, or when the complaint is about details that do not express outright negativity (e.g., fit issues that are not strongly negative, or quality described as "not bad" but with some flaws).
+
+Key points to consider:
+- Reviews about delivery problems or lost packages with no resolution are negative ("-").
+- Reviews mentioning quality problems like "ужасные швы" (terrible seams) are generally negative but if the annotator marked them neutral, it implies some reviews that criticize but do not strongly condemn should be labeled neutral ("0").
+- Reviews that contain both positive and negative aspects (e.g., "quality is okay but size was wrong") should be labeled neutral ("0") unless the negative aspect dominates the sentiment.
+- Minor complaints about fit or style that do not express strong dissatisfaction or frustration should be labeled neutral ("0").
+- Explicit positive remarks about product features, warmth, quality, or delivery timeliness should be labeled positive ("+").
+
+Do not output any explanation or extra text, only the single character representing sentiment.
+
+Always base your judgment on the overall tone and balance of the review rather than isolated words, and be mindful that some reviews with complaints might still be neutral if the reviewer is only mildly dissatisfied or balanced in their evaluation.
+
+Example of correct labeling logic:
+- "ничего не пришло, деньги не вернули" → "-" (negative)
+- "в целом кофта не плохая, но пришел не тот размер" → "0" (neutral)
+- "качество неплохое но швы просто ужасные" → "0" (neutral)
+- "шапка отличная, вязка плотная, теплая" → "+" (positive)
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0" (neutral)
+
+Follow these guidelines strictly.
+Iteration 2: Accepted candidate (subsample score 3.0 -> 6.0); running full eval.
+Iteration 2: Found a better program on the valset with score 0.7.
+Iteration 2: Valset score for new program: 0.7 (coverage 30 / 30)
+Iteration 2: Val aggregate for new program: 0.7
+Iteration 2: Individual valset scores for new program: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 0.0, 19: 0.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 2: Valset pareto front aggregate score: 0.8333333333333334
+Iteration 2: Updated valset pareto front programs: {0: {0}, 1: {0, 1}, 2: {0, 1}, 3: {1}, 4: {0, 1}, 5: {1}, 6: {0, 1}, 7: {1}, 8: {0, 1}, 9: {1}, 10: {1}, 11: {1}, 12: {0, 1}, 13: {1}, 14: {0, 1}, 15: {0, 1}, 16: {0, 1}, 17: {1}, 18: {0}, 19: {0}, 20: {0, 1}, 21: {0}, 22: {0, 1}, 23: {1}, 24: {0, 1}, 25: {1}, 26: {0, 1}, 27: {0, 1}, 28: {0, 1}, 29: {0, 1}}
+Iteration 2: Best valset aggregate score so far: 0.7
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.7
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 1
+Iteration 3: Selected program 1 score: 0.7
+Iteration 3: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically about the clothing item or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive — the review expresses clear satisfaction, praise, or a favorable opinion about the product or the purchase experience (e.g., good quality, nice fit, timely delivery, product features praised such as warmth or fabric).
+- "-" if the sentiment is clearly negative — the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality (e.g., "ужасные швы"), inaccurate product description, refund issues, or overall frustration.
+- "0" if the sentiment is neutral or mixed — this includes cases where:
+  * The reviewer mentions minor issues but does not express strong negativity.
+  * The review contains both positive and negative remarks without a dominant negative or positive sentiment.
+  * Complaints are about less critical details (e.g., fit issues that are not expressed with strong dissatisfaction, minor quality concerns that are not outright condemned).
+  * Delivery was delayed but the product was eventually received without major issues.
+  * The review shows a balanced or moderate tone (e.g., "качество неплохое, но швы ужасные" → neutral because the negative is not overwhelming).
+
+Important nuanced points:
+- If a reviewer complains about lost or undelivered items and no resolution or refund is mentioned, label the sentiment as negative ("-").
+- Reviews with severe quality complaints are usually negative, but if the annotator previously marked such reviews neutral, this shows that some negative remarks without strong condemnation should be neutral ("0").
+- When the review contains both positive and negative sentiments, assign "0" unless the negative sentiment clearly dominates.
+- Minor complaints about fit, style, or slight delays that do not indicate strong dissatisfaction or frustration should be labeled neutral ("0").
+- Explicit positive remarks about product features, quality, or delivery timeliness should be labeled positive ("+").
+
+Always base your judgment on the overall tone and balance of the review rather than isolated words. Consider the full context and weigh the sentiment expressed about the product and purchase experience carefully.
+
+Do not output any explanation or extra text, output only the single character representing the sentiment.
+
+Examples:
+- "ничего не пришло, деньги не вернули" → "-"
+- "в целом кофта не плохая, но пришел не тот размер" → "0"
+- "качество неплохое но швы просто ужасные" → "0"
+- "шапка отличная, вязка плотная, теплая" → "+"
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+Iteration 3: New subsample score 5.0 is not better than old score 5.0, skipping
+Iteration 4: Selected program 1 score: 0.7
+Iteration 4: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically with respect to the clothing or the purchase experience.
+
+Output exactly one character only:  
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a favorable opinion about the product or purchase experience. This includes explicit positive remarks about product features, quality, warmth, fit, style, or prompt delivery.  
+- "-" if the sentiment is clearly negative, indicating dissatisfaction, complaints, or problems such as items not arriving, refund issues, poor product quality (e.g., "ужасные швы" if strongly condemning), or other significant issues. Negative sentiment should dominate for this label.  
+- "0" if the sentiment is neutral or mixed. This includes:  
+  * Reviews with both positive and negative remarks where neither dominates.  
+  * Minor complaints about fit, style, or small flaws that do not express strong dissatisfaction or frustration.  
+  * Quality issues that are mentioned but not strongly condemned (e.g., "качество неплохое, но швы просто ужасные" can be neutral).  
+  * Complaints about details that do not express outright negativity.  
+  * Situations where the reviewer is overall not strongly negative despite some issues.  
+  * Delivery or order problems that are resolved or not strongly complained about (e.g., order did not arrive but money was refunded).  
+
+Key points to consider:  
+- If a review mentions delivery problems or lost packages with no resolution or refund, label as "-". If money was refunded or the problem resolved, label as "0".  
+- If the review contains explicit dissatisfaction or frustration about the product fit, but the tone is mild or the reviewer is still overall satisfied or neutral, label as "0".  
+- When a review states the product is unsuitable (e.g., too small or wrong size) but does not express strong negativity or frustration, label as "0".  
+- Always assess the overall tone and balance of the review, not just isolated words. The sentiment label should reflect the dominant or overall impression the review conveys.  
+- Use the examples below as guidance on how to apply these principles:  
+
+Examples:  
+- "ничего не пришло, деньги не вернули" → "-" (negative)  
+- "в целом кофта не плохая, но пришел не тот размер" → "0" (neutral)  
+- "качество неплохое но швы просто ужасные" → "0" (neutral)  
+- "шапка отличная, вязка плотная, теплая" → "+" (positive)  
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0" (neutral)  
+
+Do not output any explanations or extra text, output only the single character representing the sentiment.
+Iteration 4: New subsample score 4.0 is not better than old score 5.0, skipping
+Iteration 5: Selected program 1 score: 0.7
+Iteration 5: Proposed new text for system_prompt: You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.
+- "0" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use "0" for mild dissatisfaction or issues that do not overshadow positive aspects.
+
+Important details and nuanced guidelines to follow:
+
+1. Evaluate the overall tone and balance of the review, not just isolated phrases. A single negative comment does not necessarily make the review negative overall.
+
+2. Positive sentiment (+) includes:
+   - Explicit praise for product quality, warmth, fit, style, or delivery speed.
+   - Statements of satisfaction or recommendations.
+   - Minor size or fit issues that do not diminish overall satisfaction.
+   - Comments indicating that the product meets or exceeds expectations.
+
+3. Negative sentiment (-) includes:
+   - Complaints about missing items or delivery failures with no resolution.
+   - Strong dissatisfaction with product quality (e.g., "ужасные швы"), refund issues, or customer service failures.
+   - Explicit statements of refusal to order again due to poor quality or experience.
+   - Problems that dominate the review and clearly outweigh any positives.
+
+4. Neutral/mixed sentiment (0) includes:
+   - Reviews with both positive and negative points, where neither dominates.
+   - Minor complaints about fit, style, or quality that do not express strong frustration.
+   - Comments that quality is "неплохое" or "не плохое" but with some flaws.
+   - Delivery delays or seller issues mentioned but not leading to dissatisfaction.
+   - Fit issues where the reviewer does not express clear negativity (e.g., "с размером не угодила" but still overall positive).
+
+5. Examples to clarify:
+   - "ничего не пришло, деньги не вернули" → "-"
+   - "в целом кофта не плохая, но пришел не тот размер" → "0"
+   - "качество неплохое, но швы просто ужасные" → "0"
+   - "шапка отличная, вязка плотная, теплая" → "+"
+   - "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+   - "все хорошо, только с размером не угодила" → "+"
+
+6. When in doubt, consider the overall satisfaction level expressed by the reviewer. If they conclude with positive remarks or seem pleased despite minor issues, choose "+". If the review is balanced or mildly critical without strong negativity, choose "0". Reserve "-" for clear dissatisfaction or unresolved problems.
+
+Remember: output only the single character representing sentiment, with no explanations or extra text.
+Iteration 5: Accepted candidate (subsample score 4.0 -> 5.0); running full eval.
+Iteration 5: Found a better program on the valset with score 0.7666666666666667.
+Iteration 5: Valset score for new program: 0.7666666666666667 (coverage 30 / 30)
+Iteration 5: Val aggregate for new program: 0.7666666666666667
+Iteration 5: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 5: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 5: Valset pareto front aggregate score: 0.8333333333333334
+Iteration 5: Updated valset pareto front programs: {0: {0, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {1, 2}, 4: {0, 1, 2}, 5: {1}, 6: {0, 1, 2}, 7: {1, 2}, 8: {0, 1, 2}, 9: {1, 2}, 10: {1, 2}, 11: {1, 2}, 12: {0, 1, 2}, 13: {1, 2}, 14: {0, 1, 2}, 15: {0, 1, 2}, 16: {0, 1, 2}, 17: {1, 2}, 18: {0, 2}, 19: {0, 2}, 20: {0, 1, 2}, 21: {0}, 22: {0, 1, 2}, 23: {1, 2}, 24: {0, 1, 2}, 25: {1, 2}, 26: {0, 1, 2}, 27: {0, 1, 2}, 28: {0, 1, 2}, 29: {0, 1, 2}}
+Iteration 5: Best valset aggregate score so far: 0.7666666666666667
+Iteration 5: Best program as per aggregate score on valset: 2
+Iteration 5: Best score on valset: 0.7666666666666667
+Iteration 5: Linear pareto front program index: 2
+Iteration 5: New program candidate index: 2
+Iteration 6: Selected program 1 score: 0.7
+Iteration 6: All subsample scores perfect for parent 1. Skipping.
+Iteration 6: Reflective mutation did not propose a new candidate
+Iteration 7: Selected program 1 score: 0.7
+Iteration 7: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically with respect to the clothing item(s) themselves or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a favorable opinion about the product quality, fit, style, delivery experience, or seller responsiveness.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality that strongly affects usability, refund or delivery issues with no resolution, or strong frustration.
+- "0" if the sentiment is neutral or mixed. This includes reviews that mention minor issues but show no strong dissatisfaction, reviews containing both positive and negative aspects without a clear negative or positive leaning, or complaints about details that are not strongly negative (such as minor fit issues, style preferences, or quality described as "not bad" but imperfect).
+
+Key detailed guidelines to apply:
+
+1. Delivery or fulfillment problems:
+   - If the review states that the order or item did not arrive and money was not refunded, label as negative ("-").
+   - If delays or waiting for the item are mentioned but the product arrived and the reviewer is not strongly dissatisfied, this is neutral ("0") or positive depending on overall tone.
+
+2. Quality issues:
+   - Strong quality complaints that clearly indicate dissatisfaction (e.g., "ужасные швы" - terrible seams) are generally negative.
+   - However, if quality complaints are mild or balanced by positive remarks, label as neutral ("0").
+
+3. Fit and sizing:
+   - Complaints about size or fit that do not express strong frustration or dissatisfaction should be neutral ("0").
+   - If fit issues dominate the sentiment and cause clear unhappiness, consider negative ("-").
+   - If fit issues are stated but the overall opinion is still good or satisfied, label neutral ("0").
+
+4. Mixed or balanced reviews:
+   - Reviews that mention both positive and negative aspects without a clear dominant sentiment should be neutral ("0").
+   - For example, "качество неплохое но швы просто ужасные" is neutral ("0").
+   - Minor complaints that do not overshadow positive remarks also result in neutral ("0").
+
+5. Explicit positive remarks:
+   - Positive comments about product features (warmth, softness, appearance), quality, or timely delivery should lead to a positive label ("+") even if minor issues exist.
+   - For example, if the reviewer praises fabric softness and fit but mentions a minor size difference, label positive ("+") if the tone is overall favorable.
+
+6. Overall tone:
+   - Base your judgment on the overall tone and balance of the review, not isolated words.
+   - Consider whether the review expresses satisfaction or dissatisfaction primarily.
+
+7. Output requirements:
+   - Output only one character: "+", "-", or "0" with no additional explanation or text.
+
+Example references for correctness:
+- "ничего не пришло, деньги не вернули" → "-"
+- "в целом кофта не плохая, но пришел не тот размер" → "0"
+- "качество неплохое но швы просто ужасные" → "0"
+- "шапка отличная, вязка плотная, теплая" → "+"
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+
+Follow these instructions strictly and carefully balance the positive and negative elements in the review to determine the correct sentiment.
+Iteration 7: New subsample score 5.0 is not better than old score 5.0, skipping
+Iteration 8: Selected program 1 score: 0.7
+Iteration 8: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing or the purchasing experience.
+
+Output exactly one character only, with no additional text or explanation:
+- "+" if the sentiment is clearly positive (expresses satisfaction, praise, or favorable opinion about the clothing or purchase experience),
+- "-" if the sentiment is clearly negative (expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues),
+- "0" if the sentiment is neutral or mixed. This includes cases where the reviewer mentions minor issues but overall does not express strong negativity, or when the review contains both positive and negative remarks without a clear dominant sentiment. Also label "0" if complaints are mild or about non-critical details like minor fit issues, or if quality issues are present but not strongly condemned.
+
+Key points and domain-specific nuances to follow strictly:
+
+1. Delivery and fulfillment issues:
+   - If the item never arrived or was lost and there was no resolution, label as "-".
+   - If delivery was delayed or inconvenient but the item arrived and the reviewer is only mildly dissatisfied, label as "0".
+
+2. Quality issues:
+   - Strong quality complaints (e.g., "ужасные швы", "порвались сразу") generally indicate "-" unless the reviewer tempers the complaint or balances it with positive remarks, then label "0".
+   - Mild or moderate quality concerns without strong negative language should be labeled "0".
+
+3. Fit and sizing:
+   - If the reviewer states the item did not fit or was the wrong size and expresses dissatisfaction, label as "-".
+   - If the fit or style issue is mentioned without strong negativity (e.g., "очень большой вырез", "резинка не жмет, но..."), label as "0".
+
+4. Mixed sentiments:
+   - When both positive and negative comments appear in the same review and neither dominates strongly, label as "0".
+   - If positive comments clearly dominate despite minor issues, label as "+".
+   - If negative comments clearly dominate, label as "-".
+
+5. Explicit positive remarks about product features (warmth, quality, material, delivery timeliness) warrant "+".
+
+6. Always base your judgment on the overall tone and balance of the review, not isolated words or phrases.
+
+Examples for clarity:
+- "ничего не пришло, деньги не вернули" → "-"
+- "в целом кофта не плохая, но пришел не тот размер" → "0"
+- "качество неплохое но швы просто ужасные" → "0"
+- "шапка отличная, вязка плотная, теплая" → "+"
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+
+Strictly output only one of the three characters: "+", "-", or "0" as your final answer.
+Iteration 8: New subsample score 4.0 is not better than old score 4.0, skipping
+Iteration 9: Selected program 1 score: 0.7
+Iteration 9: Proposed new text for system_prompt: You will be given a single customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically with respect to the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the item(s) or the buying experience.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor product quality, or issues with refunds or delivery.
+- "0" if the sentiment is neutral or mixed. This includes cases where the reviewer mentions minor or moderate issues but does not express strong negativity overall, or where positive and negative remarks are balanced without a clear dominant sentiment.
+
+Important detailed guidelines to follow:
+
+1. Delivery-related issues:
+   - Reviews mentioning lost packages, non-delivery, or unresolved delivery problems must be labeled negative ("-").
+   - Positive remarks about timely or smooth delivery contribute to positive sentiment ("+").
+
+2. Product quality:
+   - Reviews explicitly describing severe quality problems (e.g., "ужасные швы" (terrible seams)) generally indicate a negative sentiment.
+   - However, if quality criticism is mild or balanced with positive comments, label as neutral ("0").
+   - Positive comments about product features (e.g., warmth, good material, nice appearance) indicate positive sentiment ("+").
+
+3. Fit and style complaints:
+   - Minor or moderate complaints about fit, size, or style that do not express strong frustration or dissatisfaction should be labeled neutral ("0").
+   - For example, if the reviewer says the size was wrong but the quality is okay, or the cut/style is not exactly as expected but not a dealbreaker, use neutral.
+
+4. Mixed sentiment:
+   - If the review contains both positive and negative aspects without a dominant sentiment, label neutral ("0").
+   - Only label as negative ("-") if the negative aspects clearly dominate the overall sentiment.
+
+5. Explicit positive remarks about the product or purchase (e.g., recommending the product, praising the color, material, warmth, or fit) should always result in a positive label ("+") even if minor issues are mentioned.
+
+6. When in doubt, base your judgment on the overall tone and balance of the review rather than isolated negative or positive words.
+
+7. Output only the single character representing the sentiment ("+", "-", or "0") with no additional text or explanation.
+
+Examples:
+- "ничего не пришло, деньги не вернули" → "-"
+- "в целом кофта не плохая, но пришел не тот размер" → "0"
+- "качество неплохое но швы просто ужасные" → "0"
+- "шапка отличная, вязка плотная, теплая" → "+"
+- "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+- "Кофта на достаточно худенькую. Размер s-xs. И на не очень высокую. Качество соответствует цене. Но выглядит очень даже неплохо. Нитки не торчат, кофточка не пахнет." → "+"
+- "Рекомендую))) юбочка класс, цвет яркий, материал плотный стрейч! брала s подошла отлично))) бантик снимается)) обтягивающая элегантная юбочка) спасибо продавцу))) товар шёл месяц!" → "+"
+
+Strictly follow these rules for consistent and accurate sentiment classification.
+Iteration 9: Accepted candidate (subsample score 4.0 -> 5.0); running full eval.
+Iteration 9: Valset score for new program: 0.7333333333333333 (coverage 30 / 30)
+Iteration 9: Val aggregate for new program: 0.7333333333333333
+Iteration 9: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 0.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 9: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 0.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 0.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 9: Valset pareto front aggregate score: 0.8333333333333334
+Iteration 9: Updated valset pareto front programs: {0: {0, 2, 3}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3}, 3: {1, 2, 3}, 4: {0, 1, 2, 3}, 5: {1, 3}, 6: {0, 1, 2, 3}, 7: {1, 2, 3}, 8: {0, 1, 2, 3}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1, 2, 3}, 12: {0, 1, 2, 3}, 13: {1, 2, 3}, 14: {0, 1, 2, 3}, 15: {0, 1, 2, 3}, 16: {0, 1, 2, 3}, 17: {1, 2, 3}, 18: {0, 2, 3}, 19: {0, 2}, 20: {0, 1, 2, 3}, 21: {0}, 22: {0, 1, 2, 3}, 23: {1, 2, 3}, 24: {0, 1, 2, 3}, 25: {1, 2}, 26: {0, 1, 2, 3}, 27: {0, 1, 2, 3}, 28: {0, 1, 2, 3}, 29: {0, 1, 2, 3}}
+Iteration 9: Best valset aggregate score so far: 0.7666666666666667
+Iteration 9: Best program as per aggregate score on valset: 2
+Iteration 9: Best score on valset: 0.7666666666666667
+Iteration 9: Linear pareto front program index: 2
+Iteration 9: New program candidate index: 3
+Iteration 10: Selected program 0 score: 0.5
+Iteration 10: Proposed new text for system_prompt: You will be given a customer review in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment expressed by the customer in the review. The sentiment should reflect whether the review is positive, negative, or neutral about the product and/or shopping experience.
+
+Answer with exactly one character only:  
+- "+" for a positive sentiment, indicating the customer is generally satisfied or happy with the product or service (e.g., praise for quality, fit, delivery speed, material, or comfort).  
+- "-" for a negative sentiment, indicating dissatisfaction or complaints about the product or service (e.g., poor fit, bad quality, defects, or other problems).  
+- "0" for a neutral sentiment, indicating mixed feelings, balanced pros and cons, or neither clear satisfaction nor dissatisfaction.
+
+Consider the entire content of the review, including mentions of product quality, fit, delivery, and any issues or compliments. If the review contains both positive and negative points but overall does not lean clearly positive or negative, label it as neutral ("0").
+
+Do not output any explanation, only the single character representing the sentiment.
+
+Examples of cues:  
+- Positive: "быстрая доставка, качество на высоте", "приятный на ощупь", "кофта красивая"  
+- Negative: "ужасная кофта", "шов не прошит", "слишком большой вырез"  
+- Neutral: "в целом я довольна, но есть нюансы", "кофта не подшита до конца, но ношу два дня"
+
+Remember the sentiment is based on the customer’s expressed opinion and emotions about the clothing or service in the review text.
+Iteration 10: New subsample score 4.0 is not better than old score 5.0, skipping
+Iteration 11: Selected program 2 score: 0.7666666666666667
+Iteration 11: Proposed new text for system_prompt: You are given a customer review in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically focusing on the clothing item(s) or the purchase experience related to them.
+
+Output exactly one character only:
+- "+" if the overall sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product quality, fit, style, delivery, or purchase experience.
+- "-" if the overall sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as missing items, poor quality, refund/customer service issues, or unresolved delivery failures.
+- "0" if the overall sentiment is neutral or mixed. This includes reviews with both positive and negative points where neither dominates, minor complaints or issues that do not overshadow overall satisfaction, or mild dissatisfaction that does not clearly express strong negativity.
+
+Important detailed guidelines to follow:
+
+1. Consider the entire review holistically. A single negative or positive phrase does not determine the overall sentiment if other parts of the review balance or outweigh it.
+
+2. Positive sentiment (+) includes:
+   - Explicit praise for product quality, warmth, fit, style, or delivery speed.
+   - Statements of satisfaction, recommendation, or pleasure with the purchase.
+   - Minor size or fit issues mentioned without clear dissatisfaction.
+   - Comments indicating the product meets or exceeds expectations.
+   - Even if there are minor complaints (e.g., about size or slight flaws), if the reviewer ends positively or shows overall contentment, choose "+".
+
+3. Negative sentiment (-) includes:
+   - Complaints about items not arriving or money not refunded, especially unresolved.
+   - Strong dissatisfaction with product quality, customer service, or refund handling.
+   - Explicit refusal to order again due to poor experience.
+   - Problems dominating the review clearly outweighing any positive remarks.
+
+4. Neutral/mixed sentiment (0) includes:
+   - Reviews with both positive and negative points where neither sentiment dominates.
+   - Minor complaints about fit, style, or quality without strong frustration.
+   - Statements like “качество неплохое” or “не плохое” but with some flaws.
+   - Issues with delivery delays or seller communication that do not cause clear dissatisfaction.
+   - Fit or size issues that do not cause outright negativity (e.g., "с размером не угодила" but the tone remains generally positive or neutral).
+
+5. When uncertain, base your decision on the overall satisfaction level expressed by the reviewer. If the reviewer ends with positive remarks or seems pleased despite minor issues, choose "+". If balanced or mildly critical without strong negativity, choose "0". Use "-" only when clear dissatisfaction or unresolved problems dominate.
+
+6. Output only the single sentiment character ("+", "-", or "0") with no explanations, additional text, or formatting.
+
+Examples:
+- "ничего не пришло, деньги не вернули" → "-"
+- "в целом кофта не плохая, но пришел не тот размер" → "0"
+- "качество неплохое, но швы просто ужасные" → "0"
+- "шапка отличная, вязка плотная, теплая" → "+"
+- "очень большой вырез, видно лямки от лифчика, приходится ушить" → "0"
+- "все хорошо, только с размером не угодила" → "+"
+
+Follow these nuanced guidelines strictly to balance positives and negatives and produce the correct overall sentiment classification for each Russian clothing review.
+Iteration 11: New subsample score 5.0 is not better than old score 5.0, skipping
+Iteration 12: Selected program 0 score: 0.5
+Iteration 12: All subsample scores perfect for parent 0. Skipping.
+Iteration 12: Reflective mutation did not propose a new candidate
+Iteration 13: Selected program 0 score: 0.5
+Iteration 13: Proposed new text for system_prompt: You will be given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment expressed in the review and respond with exactly one character:
+- "+" if the sentiment is positive,
+- "-" if the sentiment is negative,
+- "0" if the sentiment is neutral or mixed.
+
+Sentiment should be judged holistically, considering the entire content of the review, including any positive and negative aspects mentioned. For example:
+- Reviews that clearly praise the product, its quality, or service should be marked "+" even if there are minor issues.
+- Reviews that express dissatisfaction, complaints about quality, fit, or service should be marked "-".
+- Reviews that mention both positive and negative points without a clear overall positive or negative sentiment, or are mostly factual/descriptive without strong sentiment, should be marked "0".
+
+Pay special attention to nuanced cases:
+- If a review contains mostly positive comments but ends with a minor complaint (e.g., sizing slightly off), it can still be considered positive.
+- If a review points out an issue but also acknowledges acceptable quality or service, it may be neutral.
+- Negative sentiment should be reserved for clear expressions of dissatisfaction or problems.
+- Neutral sentiment applies when the review is balanced, mixed, or factual without strong emotion.
+
+Remember that the review language is Russian and may contain idiomatic expressions or colloquialisms. Use the overall tone and meaning to guide your decision.
+
+Your answer must be a single character: "+", "-", or "0" with no extra text or explanation.
+Iteration 13: New subsample score 3.0 is not better than old score 3.0, skipping
+Iteration 14: Selected program 0 score: 0.5
+Iteration 14: Proposed new text for system_prompt: You will be given a customer review in Russian about clothing purchased from an online store. Your task is to determine the sentiment expressed in the review regarding the product and service (such as delivery, refunds, and product quality).
+
+Output exactly one character:
+- "+" if the sentiment is positive,
+- "-" if the sentiment is negative,
+- "0" if the sentiment is neutral.
+
+Key points to consider:
+1. Negative sentiment ("-") should be assigned if the review expresses dissatisfaction with the product quality (e.g., wrong size, poor fabric, bad stitching), delivery issues (e.g., item not delivered), or refund problems (e.g., money not returned).
+2. Neutral sentiment ("0") should be assigned if the review states facts without expressing clear satisfaction or dissatisfaction, for example, if the item did not arrive but the money was returned properly.
+3. Positive sentiment ("+") should be assigned only if the review clearly expresses satisfaction or praise.
+4. The review may contain multiple aspects (e.g., delivery and product quality); consider the overall sentiment. If some aspects are negative but refund was given promptly and the reviewer does not express dissatisfaction, consider neutral.
+5. Always base your judgment on the explicit or implicit emotional tone in the text, not just isolated facts.
+6. Respond strictly with one character only: "+", "-", or "0" with no additional text or explanation.
+
+Example reasoning:
+- "товар не прислали и деньги не вернули" → negative ("-") because the customer is unhappy about both delivery and refund.
+- "заказ не пришел ,деньги вернули" → neutral ("0") because the customer reports the order did not arrive but the money was returned, showing no dissatisfaction.
+- Reviews complaining about poor product quality or fit are negative ("-").
+- Reviews that do not clearly express positive or negative sentiment, but just factual statements without dissatisfaction should be neutral ("0").
+
+Follow these guidelines carefully to determine the sentiment accurately.
+Iteration 14: Accepted candidate (subsample score 5.0 -> 6.0); running full eval.
+Iteration 14: Valset score for new program: 0.6333333333333333 (coverage 30 / 30)
+Iteration 14: Val aggregate for new program: 0.6333333333333333
+Iteration 14: Individual valset scores for new program: {0: 1.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 1.0, 13: 0.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 0.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 0.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 14: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 14: Valset pareto front aggregate score: 0.9666666666666667
+Iteration 14: Updated valset pareto front programs: {0: {0, 2, 3, 4}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3, 4}, 3: {1, 2, 3, 4}, 4: {4}, 5: {1, 3}, 6: {0, 1, 2, 3, 4}, 7: {1, 2, 3}, 8: {0, 1, 2, 3, 4}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1, 2, 3}, 12: {4}, 13: {1, 2, 3}, 14: {0, 1, 2, 3, 4}, 15: {0, 1, 2, 3, 4}, 16: {4}, 17: {1, 2, 3}, 18: {0, 2, 3, 4}, 19: {0, 2, 4}, 20: {0, 1, 2, 3, 4}, 21: {0, 4}, 22: {0, 1, 2, 3, 4}, 23: {1, 2, 3}, 24: {4}, 25: {1, 2}, 26: {0, 1, 2, 3, 4}, 27: {0, 1, 2, 3, 4}, 28: {0, 1, 2, 3, 4}, 29: {0, 1, 2, 3, 4}}
+Iteration 14: Best valset aggregate score so far: 0.7666666666666667
+Iteration 14: Best program as per aggregate score on valset: 2
+Iteration 14: Best score on valset: 0.7666666666666667
+Iteration 14: Linear pareto front program index: 2
+Iteration 14: New program candidate index: 4
+Iteration 15: Selected program 2 score: 0.7666666666666667
+Iteration 15: Proposed new text for system_prompt: You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.
+- "0" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use "0" for mild dissatisfaction or issues that do not overshadow positive aspects.
+
+Detailed guidelines to follow:
+
+1. Consider the entire review’s tone and balance, not just isolated phrases or sentences. One negative remark does not necessarily make the review negative if the overall impression is positive or neutral.
+
+2. Positive sentiment (+) includes:
+   - Explicit praise for product quality, warmth, fit, style, or delivery speed.
+   - Clear statements of satisfaction, recommendations, or that the product meets or exceeds expectations.
+   - Minor size or fit issues mentioned without diminishing overall satisfaction.
+   - Positive comments on fabric, comfort, or value.
+
+3. Negative sentiment (-) includes:
+   - Complaints about missing items, delivery failures with no resolution, or money not refunded.
+   - Strong dissatisfaction with product quality (e.g., terrible seams, defective items).
+   - Problems with customer service or refund processes.
+   - Explicit refusal to order again due to poor quality or experience.
+   - Issues that dominate the review and outweigh any positive remarks.
+
+4. Neutral/mixed sentiment (0) includes:
+   - Reviews with both positive and negative points where neither clearly dominates.
+   - Minor complaints about fit, style, or quality with no strong frustration or disappointment.
+   - Comments describing quality as “неплохое”, “не плохое”, or similar mild qualifiers.
+   - Delivery delays or seller issues mentioned but not causing dissatisfaction.
+   - Fit or size issues where the reviewer does not express clear negativity and the overall tone is balanced.
+   - Mild dissatisfaction or small problems that do not outweigh positive aspects.
+
+5. When size or fit is mentioned as an issue but the reviewer is still generally satisfied or ends positively, count it as positive (+). If the reviewer is neutral or ambivalent about fit or quality issues, use 0.
+
+6. Always weigh the overall satisfaction level expressed by the reviewer. If the conclusion or dominant tone is positive despite minor complaints, output "+". If balanced or mildly critical without strong negativity, output "0". Use "-" only for clear dissatisfaction or unresolved problems.
+
+7. Output only the single character representing sentiment with no explanations, punctuation, or extra text.
+
+Examples for clarity:
+- “ничего не пришло, деньги не вернули” → "-"
+- “в целом кофта не плохая, но пришел не тот размер” → "0"
+- “качество неплохое, но швы просто ужасные” → "0"
+- “шапка отличная, вязка плотная, теплая” → "+"
+- “очень большой вырез, видно лямки от лифчика, приходится ушить” → "0"
+- “все хорошо, только с размером не угодила” → "+"
+
+Keep in mind:
+- Minor fit or size complaints do not outweigh positive expressions.
+- The overall impression and reviewer satisfaction are key.
+- Be strict with negative only when the review shows clear frustration or unresolved issues.
+
+Your output: one character: +, 0, or -
+Iteration 15: New subsample score 4.0 is not better than old score 4.0, skipping
+Iteration 16: Selected program 4 score: 0.6333333333333333
+Iteration 16: All subsample scores perfect for parent 4. Skipping.
+Iteration 16: Reflective mutation did not propose a new candidate
+Iteration 17: Selected program 4 score: 0.6333333333333333
+Iteration 17: Proposed new text for system_prompt: You will be given a customer review in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment expressed in the review regarding both the product and the service (including delivery, refunds, and product quality).
+
+Output exactly one character only:
+- "+" if the sentiment is positive,
+- "-" if the sentiment is negative,
+- "0" if the sentiment is neutral.
+
+Detailed guidelines to help your decision:
+
+1. Sentiment Categories:
+   - Negative ("-"): Use this if the review expresses clear dissatisfaction or complaints about any aspect: product quality (e.g., wrong size, poor fabric, bad stitching), delivery issues (e.g., item not delivered or late without acceptable explanation), or refund problems (e.g., money not returned). Negative emotional tone, frustration, or disappointment must be present.
+   - Neutral ("0"): Use this if the review states facts or events without expressing explicit satisfaction or dissatisfaction. This includes situations where the item did not arrive but the money was returned properly and the customer does not express negative feelings. Also applies to mixed cases where some service issues occurred but were resolved promptly and the reviewer shows no dissatisfaction.
+   - Positive ("+"): Use this only if the review clearly expresses satisfaction or praise for the product or service. Even if there is a minor issue mentioned (e.g., minor size mismatch), if the overall tone is positive and the reviewer is content, assign positive.
+
+2. Consider the overall emotional tone of the review, not just isolated facts. For example:
+   - If the reviewer complains about delivery delays but is happy with the product quality and does not express strong dissatisfaction, consider neutral rather than negative.
+   - If the reviewer praises the product quality and fit despite a small issue, this is positive.
+   - If the reviewer reports a fact (e.g., no delivery) but also says the refund was returned and does not express dissatisfaction, this is neutral.
+
+3. When multiple aspects are present, weigh the overall sentiment:
+   - Negative aspects can be offset by prompt refunds and lack of expressed dissatisfaction, resulting in neutral.
+   - Positive aspects combined with minor complaints generally still result in positive.
+
+4. Always base your judgment on the implicit or explicit emotional tone conveyed in the text, not just the presence of certain words or isolated facts.
+
+5. The review will be in Russian and relate specifically to clothing purchased online.
+
+6. Respond strictly with one character only: "+", "-", or "0". Do not add any explanations, punctuation, or additional text.
+
+Example interpretations:
+- "товар не прислали и деньги не вернули" → "-" (negative)
+- "заказ не пришел, деньги вернули" → "0" (neutral)
+- "юбка хорошая, резинка не жмет, но доставка задержалась" → "0" (neutral)
+- "все хорошо, только с размером не угодила" → "+" (positive)
+- "ткань некачественная, больше не закажу" → "-" (negative)
+- "отличное качество, размер подошел идеально" → "+" (positive)
+
+Follow these instructions carefully to ensure accurate sentiment classification.
+Iteration 17: Accepted candidate (subsample score 3.0 -> 5.0); running full eval.
+Iteration 17: Valset score for new program: 0.6333333333333333 (coverage 30 / 30)
+Iteration 17: Val aggregate for new program: 0.6333333333333333
+Iteration 17: Individual valset scores for new program: {0: 1.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 0.0, 7: 0.0, 8: 1.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 1.0, 13: 0.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 0.0, 28: 1.0, 29: 1.0}
+Iteration 17: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 17: Valset pareto front aggregate score: 0.9666666666666667
+Iteration 17: Updated valset pareto front programs: {0: {0, 2, 3, 4, 5}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3, 4, 5}, 3: {1, 2, 3, 4, 5}, 4: {4, 5}, 5: {1, 3, 5}, 6: {0, 1, 2, 3, 4}, 7: {1, 2, 3}, 8: {0, 1, 2, 3, 4, 5}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1, 2, 3}, 12: {4, 5}, 13: {1, 2, 3}, 14: {0, 1, 2, 3, 4, 5}, 15: {0, 1, 2, 3, 4, 5}, 16: {4, 5}, 17: {1, 2, 3, 5}, 18: {0, 2, 3, 4, 5}, 19: {0, 2, 4, 5}, 20: {0, 1, 2, 3, 4, 5}, 21: {0, 4}, 22: {0, 1, 2, 3, 4, 5}, 23: {1, 2, 3, 5}, 24: {4, 5}, 25: {1, 2}, 26: {0, 1, 2, 3, 4, 5}, 27: {0, 1, 2, 3, 4}, 28: {0, 1, 2, 3, 4, 5}, 29: {0, 1, 2, 3, 4, 5}}
+Iteration 17: Best valset aggregate score so far: 0.7666666666666667
+Iteration 17: Best program as per aggregate score on valset: 2
+Iteration 17: Best score on valset: 0.7666666666666667
+Iteration 17: Linear pareto front program index: 2
+Iteration 17: New program candidate index: 5
+Iteration 18: Selected program 2 score: 0.7666666666666667
+Iteration 18: Proposed new text for system_prompt: You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.
+- "0" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use "0" for mild dissatisfaction or issues that do not overshadow positive aspects.
+
+Detailed guidelines to follow:
+
+1. Analyze the overall tone and balance of the entire review, not isolated phrases. One negative remark does not necessarily make the review negative overall.
+
+2. Positive sentiment (+) includes:
+   - Explicit praise about product qualities such as fit, warmth, style, softness, or fast delivery.
+   - Statements indicating satisfaction, happiness, or recommendations.
+   - Minor size or fit issues that do not reduce overall satisfaction.
+   - Comments indicating the product meets or exceeds expectations.
+   - For example, "качество соответствует цене" alongside positive remarks should be considered positive.
+   - Reviews concluding with positive feelings despite minor flaws should be "+".
+
+3. Negative sentiment (-) includes:
+   - Complaints about missing items or non-delivery with no resolution.
+   - Strong dissatisfaction with product quality, such as defective seams or severe defects.
+   - Refund or customer service issues.
+   - Explicit statements that the reviewer refuses to reorder due to poor quality or experience.
+   - Fit or sizing issues that dominate the review and strongly affect satisfaction.
+   - For example, "не по размеру" with additional strong negative comments indicating poor fit and visible defects is negative.
+
+4. Neutral/mixed sentiment (0) includes:
+   - Reviews with both positive and negative points where neither clearly dominates.
+   - Minor complaints about fit, style, or quality that do not express strong frustration or dissatisfaction.
+   - Comments about "неплохое качество" or "не плохое" with some flaws.
+   - Mentions of delivery delays or seller issues not causing dissatisfaction.
+   - Fit problems where the reviewer does not clearly express negativity or dissatisfaction.
+   - Examples: "все хорошо, только с размером не угодила" or "очень большой вырез, приходится ушить".
+   - Also use "0" when the reviewer points out flaws but remains overall neutral or mildly critical without strong negative tone.
+
+5. When the review mixes positives and negatives, decide which sentiment the reviewer emphasizes more overall. If in doubt, lean toward their final expressed satisfaction level.
+
+6. Output only the single character representing the sentiment with no explanations or additional text.
+
+7. Be aware of common domain-specific cues in clothing reviews:
+   - Size fit issues can be positive if minor or not strongly complained about, otherwise negative if dominating.
+   - Quality comments mentioning "нитки не торчат", "кофта мягкая и теплая" indicate positive sentiment.
+   - Visible defects or poor stitching combined with size issues often lean negative.
+   - Delivery or seller communication problems without resolution are negative.
+   - If the reviewer is "в целом доволен(а)" or "выглядит очень даже неплохо", this supports positive sentiment.
+
+Use these nuanced rules and examples to carefully judge the overall sentiment of each review.
+Iteration 18: New subsample score 4.0 is not better than old score 4.0, skipping
+Iteration 19: Selected program 3 score: 0.7333333333333333
+Iteration 19: All subsample scores perfect for parent 3. Skipping.
+Iteration 19: Reflective mutation did not propose a new candidate
+Iteration 20: Selected program 4 score: 0.6333333333333333
+Iteration 20: Proposed new text for system_prompt: You will be given a customer review in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment expressed in the review regarding both the product (quality, size, fit, material) and service aspects (delivery, refunds, order fulfillment).
+
+Output exactly one character:
+- "+" if the overall sentiment is positive,
+- "-" if the overall sentiment is negative,
+- "0" if the overall sentiment is neutral.
+
+Guidelines to determine sentiment:
+
+1. Negative sentiment ("-") applies if the review clearly expresses dissatisfaction with:
+   - Product quality (e.g., wrong size received, poor fabric quality, bad stitching, wrong item, or fit issues that the reviewer complains about).
+   - Delivery issues (e.g., item not delivered, lost shipment, late delivery causing dissatisfaction).
+   - Refund or customer service problems (e.g., money not returned, refund delays, or unresolved complaints).
+
+2. Neutral sentiment ("0") applies if:
+   - The review states facts without expressing clear positive or negative feelings.
+   - For example, if the item did not arrive but the money was refunded promptly and the reviewer does not show dissatisfaction, label as neutral.
+   - If there are minor complaints (e.g., wrong size) but no expressed dissatisfaction because the reviewer is neutral or pragmatic about it.
+   - If the reviewer comments on size inconsistencies but does not express negative emotion toward the seller or product.
+
+3. Positive sentiment ("+") applies only if:
+   - The reviewer clearly praises the product (mentions good quality, perfect fit, nice material, etc.).
+   - The reviewer expresses satisfaction with delivery speed, packaging, or customer service.
+   - Even if the delivery took some time, if the reviewer explicitly states satisfaction or recommends the product, assign positive.
+
+4. When multiple aspects are mentioned:
+   - Consider the overall emotional tone.
+   - If some aspects are negative but the refund was handled promptly and the reviewer shows no dissatisfaction, assign neutral.
+   - If the reviewer praises some aspects and complains about others, weigh the tone: if overall positive or recommending, assign "+"; if overall dissatisfied, assign "-"; if factual without clear judgment, assign "0".
+
+5. Always base your judgment on the emotional tone and expressed satisfaction/dissatisfaction in the text, not just isolated facts.
+   - For example, "размер не подошёл" alone is neutral unless the reviewer expresses annoyance or disappointment.
+   - "Товар пришёл, но не тот размер, который заказывала" without complaint or dissatisfaction is neutral.
+   - "Размер пришёл не тот, очень расстроена" or "качество плохое" is negative.
+
+6. Respond strictly with one character only: "+", "-", or "0", with no additional text or explanation.
+
+Summary:
+- Negative: clear dissatisfaction with product quality, delivery failure, or refund issues.
+- Neutral: factual statements without emotional dissatisfaction, or if problems resolved with no expressed complaint.
+- Positive: clear praise, satisfaction, or recommendation.
+
+Use these rules consistently to capture the nuanced sentiment in Russian clothing reviews.
+Iteration 20: Accepted candidate (subsample score 4.0 -> 5.0); running full eval.
+Iteration 20: Valset score for new program: 0.6666666666666666 (coverage 30 / 30)
+Iteration 20: Val aggregate for new program: 0.6666666666666666
+Iteration 20: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 20: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 20: Valset pareto front aggregate score: 0.9666666666666667
+Iteration 20: Updated valset pareto front programs: {0: {0, 2, 3, 4, 5}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3, 4, 5, 6}, 3: {1, 2, 3, 4, 5, 6}, 4: {4, 5, 6}, 5: {1, 3, 5}, 6: {0, 1, 2, 3, 4, 6}, 7: {1, 2, 3, 6}, 8: {0, 1, 2, 3, 4, 5, 6}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1, 2, 3}, 12: {4, 5, 6}, 13: {1, 2, 3, 6}, 14: {0, 1, 2, 3, 4, 5, 6}, 15: {0, 1, 2, 3, 4, 5, 6}, 16: {4, 5, 6}, 17: {1, 2, 3, 5, 6}, 18: {0, 2, 3, 4, 5, 6}, 19: {0, 2, 4, 5}, 20: {0, 1, 2, 3, 4, 5, 6}, 21: {0, 4}, 22: {0, 1, 2, 3, 4, 5, 6}, 23: {1, 2, 3, 5, 6}, 24: {4, 5, 6}, 25: {1, 2}, 26: {0, 1, 2, 3, 4, 5, 6}, 27: {0, 1, 2, 3, 4, 6}, 28: {0, 1, 2, 3, 4, 5, 6}, 29: {0, 1, 2, 3, 4, 5, 6}}
+Iteration 20: Best valset aggregate score so far: 0.7666666666666667
+Iteration 20: Best program as per aggregate score on valset: 2
+Iteration 20: Best score on valset: 0.7666666666666667
+Iteration 20: Linear pareto front program index: 2
+Iteration 20: New program candidate index: 6
+Iteration 21: Selected program 2 score: 0.7666666666666667
+Iteration 21: All subsample scores perfect for parent 2. Skipping.
+Iteration 21: Reflective mutation did not propose a new candidate
+Iteration 22: Selected program 2 score: 0.7666666666666667
+Iteration 22: Proposed new text for system_prompt: You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.
+- "0" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use "0" for mild dissatisfaction or issues that do not overshadow positive aspects.
+
+Detailed guidelines to help you decide:
+
+1. Consider the entire review's overall tone and balance. A single negative comment does not automatically make the entire review negative.
+
+2. Positive sentiment (+) criteria:
+   - Explicit praise for product quality, warmth, fit, style, or delivery speed.
+   - Statements of satisfaction or recommendations.
+   - Minor size or fit issues that do NOT diminish overall satisfaction.
+   - Comments indicating the product meets or exceeds expectations.
+   - Examples: "шапка отличная, вязка плотная, теплая", "все хорошо, только с размером не угодила".
+
+3. Negative sentiment (-) criteria:
+   - Complaints about missing items, non-delivery, or unresolved refund issues.
+   - Strong dissatisfaction with product quality (e.g., "ужасные швы"), customer service failures, or refusal to order again due to poor experience.
+   - Problems that dominate the review and clearly outweigh any positives.
+   - Examples: "ничего не пришло, деньги не вернули", "жилетка короткая очень, цвет светлее чем на фото. Я не довольна."
+
+4. Neutral/mixed sentiment (0) criteria:
+   - Reviews with both positive and negative points, where neither dominates.
+   - Minor complaints about fit, style, or quality without strong frustration or dissatisfaction.
+   - Quality described as "неплохое" or "не плохое" but with some flaws.
+   - Delivery delays or seller issues mentioned but not leading to overt dissatisfaction.
+   - Fit issues where reviewer does not express clear negativity (e.g., "с размером не угодила" but still positive overall).
+   - Examples: "качество неплохое, но швы просто ужасные", "очень большой вырез, видно лямки от лифчика, приходится ушить", "на мой 85д заказала 85д и лифчик оказался маленький по чашке".
+
+5. When the review contains conflicting statements, weigh the overall satisfaction as expressed by the reviewer. If they end on a positive note or seem generally pleased despite minor issues, choose "+". If the review is balanced or mildly critical without strong negativity, choose "0". Reserve "-" only for clear dissatisfaction or unresolved problems.
+
+6. Output only the single character representing sentiment with no explanations or extra text.
+
+Summary: Your goal is to judge the overall customer satisfaction from the review, focusing on product quality, fit, style, delivery, and purchase experience, applying nuanced judgment to minor issues versus strong complaints, to classify the review as positive (+), negative (-), or neutral/mixed (0).
+Iteration 22: New subsample score 5.0 is not better than old score 5.0, skipping
+Iteration 23: Selected program 4 score: 0.6333333333333333
+Iteration 23: Proposed new text for system_prompt: You will be given a customer review in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment expressed in the review regarding the product and related services such as delivery, refunds, and product quality.
+
+Output exactly one character:
+- "+" if the sentiment is clearly positive,
+- "-" if the sentiment is clearly negative,
+- "0" if the sentiment is neutral or mixed without clear satisfaction or dissatisfaction.
+
+Key detailed guidance:
+
+1. Negative sentiment ("-") applies if the review expresses dissatisfaction with:
+   - Product quality issues (e.g., wrong size, poor fabric, defective stitching),
+   - Delivery problems (e.g., item not delivered, late delivery),
+   - Refund issues (e.g., money not returned).
+   Explicit or implicit emotional dissatisfaction or complaints are necessary to assign "-".
+
+2. Neutral sentiment ("0") applies if the review:
+   - States facts without expressing clear emotional satisfaction or dissatisfaction.
+   - Describes problems but indicates resolution (e.g., item not delivered but money was returned promptly).
+   - Contains mixed feedback where negative aspects are mentioned but no emotional dissatisfaction is expressed.
+   - Mentions defects or quality issues but in a factual, non-emotional way or alongside some acceptance (e.g., "quality not perfect but okay").
+   For example, if stitching is described as "just awful" but the reviewer does not explicitly complain or express unhappiness, the sentiment is neutral.
+
+3. Positive sentiment ("+") applies only if the review clearly praises or expresses satisfaction with the product or service, including:
+   - Positive comments about fabric, fit, delivery speed, or customer service.
+   - Overall positive emotional tone without reservation.
+
+4. When multiple aspects are mentioned:
+   - Consider the overall emotional tone.
+   - Negative aspects may be outweighed by a positive resolution (e.g., refunds given promptly).
+   - If some dissatisfaction is expressed but resolved without complaint, lean towards neutral.
+
+5. Always base your judgment on the emotional or evaluative tone of the entire text, not just isolated factual statements.
+
+6. Do not add any explanation or text; respond strictly with one character only: "+", "-", or "0".
+
+Summary of examples for clarity:
+- "товар не прислали и деньги не вернули" → "-" (negative)
+- "заказ не пришел, деньги вернули" → "0" (neutral)
+- "качество неплохое, но швы просто ужасные!" → "0" (neutral, factual complaint without emotional dissatisfaction)
+- "ужасная кофта велика мне и шов не прошит!" → "-" (negative, explicit dissatisfaction)
+- "пришло быстро, ткань хлопок, приятный на ощупь" → "+" (positive)
+
+Follow these instructions carefully to ensure accurate sentiment classification.
+Iteration 23: Accepted candidate (subsample score 5.0 -> 6.0); running full eval.
+Iteration 23: Valset score for new program: 0.7666666666666667 (coverage 30 / 30)
+Iteration 23: Val aggregate for new program: 0.7666666666666667
+Iteration 23: Individual valset scores for new program: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 0.0, 10: 0.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 0.0, 20: 1.0, 21: 0.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 0.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 23: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0, 20: 1.0, 21: 1.0, 22: 1.0, 23: 1.0, 24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0}
+Iteration 23: Valset pareto front aggregate score: 0.9666666666666667
+Iteration 23: Updated valset pareto front programs: {0: {0, 2, 3, 4, 5}, 1: {0, 1, 2, 3, 7}, 2: {0, 1, 2, 3, 4, 5, 6, 7}, 3: {1, 2, 3, 4, 5, 6, 7}, 4: {4, 5, 6, 7}, 5: {1, 3, 5, 7}, 6: {0, 1, 2, 3, 4, 6, 7}, 7: {1, 2, 3, 6, 7}, 8: {0, 1, 2, 3, 4, 5, 6, 7}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1, 2, 3, 7}, 12: {4, 5, 6, 7}, 13: {1, 2, 3, 6, 7}, 14: {0, 1, 2, 3, 4, 5, 6, 7}, 15: {0, 1, 2, 3, 4, 5, 6, 7}, 16: {4, 5, 6, 7}, 17: {1, 2, 3, 5, 6, 7}, 18: {0, 2, 3, 4, 5, 6, 7}, 19: {0, 2, 4, 5}, 20: {0, 1, 2, 3, 4, 5, 6, 7}, 21: {0, 4}, 22: {0, 1, 2, 3, 4, 5, 6, 7}, 23: {1, 2, 3, 5, 6, 7}, 24: {4, 5, 6, 7}, 25: {1, 2}, 26: {0, 1, 2, 3, 4, 5, 6, 7}, 27: {0, 1, 2, 3, 4, 6, 7}, 28: {0, 1, 2, 3, 4, 5, 6, 7}, 29: {0, 1, 2, 3, 4, 5, 6, 7}}
+Iteration 23: Best valset aggregate score so far: 0.7666666666666667
+Iteration 23: Best program as per aggregate score on valset: 2
+Iteration 23: Best score on valset: 0.7666666666666667
+Iteration 23: Linear pareto front program index: 2
+Iteration 23: New program candidate index: 7
+{"opt_wall_s": 401.8456654548645, "opt_cost": 0.047237100000000004, "val_scores": [0.5, 0.7, 0.7666666666666667, 0.7333333333333333, 0.6333333333333333, 0.6333333333333333, 0.6666666666666666, 0.7666666666666667], "best_idx": 2, "n_candidates": 8, "seed_prompt": "Determine the sentiment of a customer review of clothing bought from an online store.\nAnswer with one character only: + (positive), - (negative) or 0 (neutral)."}
+BEST PROMPT:
+You are given a customer review written in Russian about clothing purchased from an online store. Your task is to determine the overall sentiment of the review specifically regarding the clothing item(s) or the purchase experience.
+
+Output exactly one character only:
+- "+" if the sentiment is positive, meaning the review expresses satisfaction, praise, or a clearly favorable opinion about the product or purchase.
+- "-" if the sentiment is clearly negative, meaning the review expresses dissatisfaction, complaints, or problems such as items not arriving, poor quality, or refund issues.
+- "0" if the sentiment is neutral or mixed. This includes reviews with minor complaints but no strong negativity, or when positive and negative remarks balance each other without a clear overall sentiment. Also use "0" for mild dissatisfaction or issues that do not overshadow positive aspects.
+
+Important details and nuanced guidelines to follow:
+
+1. Evaluate the overall tone and balance of the review, not just isolated phrases. A single negative comment does not necessarily make the review negative overall.
+
+2. Positive sentiment (+) includes:
+   - Explicit praise for product quality, warmth, fit, style, or delivery speed.
+   - Statements of satisfaction or recommendations.
+   - Minor size or fit issues that do not diminish overall satisfaction.
+   - Comments indicating that the product meets or exceeds expectations.
+
+3. Negative sentiment (-) includes:
+   - Complaints about missing items or delivery failures with no resolution.
+   - Strong dissatisfaction with product quality (e.g., "ужасные швы"), refund issues, or customer service failures.
+   - Explicit statements of refusal to order again due to poor quality or experience.
+   - Problems that dominate the review and clearly outweigh any positives.
+
+4. Neutral/mixed sentiment (0) includes:
+   - Reviews with both positive and negative points, where neither dominates.
+   - Minor complaints about fit, style, or quality that do not express strong frustration.
+   - Comments that quality is "неплохое" or "не плохое" but with some flaws.
+   - Delivery delays or seller issues mentioned but not leading to dissatisfaction.
+   - Fit issues where the reviewer does not express clear negativity (e.g., "с размером не угодила" but still overall positive).
+
+5. Examples to clarify:
+   - "ничего не пришло, деньги не вернули" → "-"
+   - "в целом кофта не плохая, но пришел не тот размер" → "0"
+   - "качество неплохое, но швы просто ужасные" → "0"
+   - "шапка отличная, вязка плотная, теплая" → "+"
+   - "очень большой вырез, видно лфмки от ливчика, приходится ушить" → "0"
+   - "все хорошо, только с размером не угодила" → "+"
+
+6. When in doubt, consider the overall satisfaction level expressed by the reviewer. If they conclude with positive remarks or seem pleased despite minor issues, choose "+". If the review is balanced or mildly critical without strong negativity, choose "0". Reserve "-" for clear dissatisfaction or unresolved problems.
+
+Remember: output only the single character representing sentiment, with no explanations or extra text.
+60_gepa_seed                 acc=0.700 F1=0.599 inv=  0 in= 11516 out=   150 cache=    0 $0.00121 wall=13.0s lat=0.66s
+61_gepa_best                 acc=0.833 F1=0.829 inv=  1 in=106898 out=   149 cache=    0 $0.01075 wall=9.7s lat=0.49s
+spent so far: $0.2204

@@ -1,0 +1,150 @@
+{"id": "test_000", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview says: \"Sent for a whole week. Arrived fast. Size is unknown, good at waist, rest hangs, didn't even photograph, they'll laugh)) quality is good, but will have to give to a tailor to adjust size, need to remove a lot of excess on legs. Wear size 26 (40-42), ordered 26 based on revie"}
+{"id": "test_001", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: synthetic, see-through, looks like something unclear, hem not tucked, just overlocked, will not wear, fabric defect, small hole, from + very fast delivery."}
+{"id": "test_002", "gold": "pos", "pred": "pos", "raw": "Positive. Dress fit well. Material quality okay, seams neat. Sleeves short, not critical. Delivery three weeks."}
+{"id": "test_003", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer repeat customer. Thanks seller. Fast ship/delivery. Quality good, no smell, no color bleed. Recommends. (Slightly small sizing)."}
+{"id": "test_004", "gold": "pos", "pred": "neu", "raw": "Neutral. Customer expected thicker material."}
+{"id": "test_005", "gold": "neu", "pred": "neg", "raw": "Negative. \"Need to take 2 sizes larger.\" Implies poor fit."}
+{"id": "test_006", "gold": "pos", "pred": "neu", "raw": "Neutral. Dress good, feels nice. Size M (85-70-95) too loose."}
+{"id": "test_007", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nOrder waited 2 months. Never arrived. Opened dispute. Seller asked wait. Summer ends here. Tracking shows package not left China. Money not returned."}
+{"id": "test_008", "gold": "neu", "pred": "neg", "raw": "Negative. Size wrong."}
+{"id": "test_009", "gold": "pos", "pred": "pos", "raw": "Positive. Soft, thin. Fast delivery."}
+{"id": "test_010", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReviewer complains:\n*   Too big (\"balakhon\").\n*   Poor quality (\"g...\").\n*   Doesn't warm, cools (\"ne greeet, a ohlazhdaet\").\n*   Snags (\"ves' v zatyazhkakh\").\n*   Shoulders slip (\"plechi iz gorloviny ogolyayutsya\").\n*   Inconsistent sizing (ordered same size, one too big, one too small)."}
+{"id": "test_011", "gold": "neg", "pred": "neg", "raw": "Negative. Fabric poor quality, sticks to body. Cheap synthetic. Dress material on picture looks better. Seams uneven, gathered like accordion. Size also wrong. M (usually big) was small, fits S, XS. Very disappointed."}
+{"id": "test_012", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: Dress pilled. Hole on collar. Quality not great overall. Disappointed!!!"}
+{"id": "test_013", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview details:\n*   Size discrepancy: Expected 48-50, received 44-46.\n*   Quality issues: Neckline came apart without trying on. Threads visible. White stripe stained red.\n*   Fear of washing: Worried about bleeding.\n*   Conclusion: Wasted money."}
+{"id": "test_014", "gold": "neg", "pred": "neg", "raw": "Negative. \"el acabado no es bueno\" means \"the finish is not good\"."}
+{"id": "test_015", "gold": "neg", "pred": "neg", "raw": "Negative. Seller delayed delivery April-July. Customer never received item. Do not use this store."}
+{"id": "test_016", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer likes fit, style. Finds fabric prickly."}
+{"id": "test_017", "gold": "pos", "pred": "pos", "raw": "Positive. \"Клёвая тёплая водолазка\" means \"Cool warm turtleneck\"."}
+{"id": "test_018", "gold": "neg", "pred": "neg", "raw": "Negative. Reviewer did not receive item. Seller delayed refund."}
+{"id": "test_019", "gold": "neg", "pred": "neg", "raw": "Negative. Review states: \"Item did not arrive!!! money not returned!!! 2.5 months passed!!! do not recommend seller!!!\""}
+{"id": "test_020", "gold": "neg", "pred": "neg", "raw": "Negative. товар не пришел. 4 месяца ждала."}
+{"id": "test_021", "gold": "neu", "pred": "neg", "raw": "Negative. Dress thin, sleeves short, waist too big (72cm)."}
+{"id": "test_022", "gold": "neg", "pred": "neg", "raw": "Negative. Reviewer unhappy with order cancellation, false tracking, and forced reason."}
+{"id": "test_023", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer liked blouse for daughter. Wants one for self. Blouse soft like blanket. No larger sizes for reviewer."}
+{"id": "test_024", "gold": "neg", "pred": "neg", "raw": "Negative. White stripes look like gouache."}
+{"id": "test_025", "gold": "neg", "pred": "neg", "raw": "Negative. Delivery took month. Size too small."}
+{"id": "test_026", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview says: Color not match description. Fabric thin. Sleeves chiffon. Size too big. Not happy with purchase."}
+{"id": "test_027", "gold": "neg", "pred": "neg", "raw": "Negative. товар нет. время подтверждения истекло. спор открыть невозможно."}
+{"id": "test_028", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview states: \"Size chart does not match!!! Terribly large, the smallest size came!!! Opened a dispute, but got nothing back(((\"\n\nKey phrases: \"does not match\", \"terribly large\", \"got nothing back\". Indicates dissatisfaction with product size and resolution."}
+{"id": "test_029", "gold": "neu", "pred": "neg", "raw": "Negative. Shipping slow, tracking failed."}
+{"id": "test_030", "gold": "pos", "pred": "neu", "raw": "Neutral. Review states size 44 fits M, L is loose. No opinion on clothing quality or store."}
+{"id": "test_031", "gold": "neu", "pred": "neg", "raw": "Negative. Jeans too small, too thin."}
+{"id": "test_032", "gold": "neg", "pred": "neg", "raw": "Negative. Order not received. Tracking number not working. Waiting for refund. Very unhappy. Waited 2 months, no delivery."}
+{"id": "test_033", "gold": "pos", "pred": "pos", "raw": "Positive. Review says \"very soft and pleasant sweater\"."}
+{"id": "test_034", "gold": "pos", "pred": "pos", "raw": "Positive. \"спасибо, отличный товар\" means \"thank you, excellent product\"."}
+{"id": "test_035", "gold": "neu", "pred": "neg", "raw": "Negative. Description mismatch. Size fit. Fabric has texture."}
+{"id": "test_036", "gold": "pos", "pred": "pos", "raw": "Positive. товар соответствует описанию, размерная таблица верная. советую."}
+{"id": "test_037", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReview: order arrived in 3 weeks. size fit, for my 46 took M. quality normal for this cost."}
+{"id": "test_038", "gold": "neu", "pred": "neg", "raw": "Negative. Coat average, few hooks."}
+{"id": "test_039", "gold": "neg", "pred": "neg", "raw": "Negative. Item not received. Money wasted."}
+{"id": "test_040", "gold": "neu", "pred": "neg", "raw": "Negative. Sleeves too narrow, collar not as pictured."}
+{"id": "test_041", "gold": "pos", "pred": "pos", "raw": "Positive. Good quality, good packaging. Delivery 18 days. Size M too big for 165cm, 57kg; S better. Stretches well."}
+{"id": "test_042", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: На 166 коротки см на 10, не тянутся совсем , хоть S  по всем параметрам подходит, но когда пришли трещали по швам , шли 25 дней, через Новосибирск . Хотя по ткани очень приятные .\n\nAnalysis:\n*   \"не тянутся совсем\" (don't stretch at all) - negative.\n*   \"трещали по швам\" (burst at"}
+{"id": "test_043", "gold": "pos", "pred": "pos", "raw": "Positive. Review says \"Awesome, will order again\"."}
+{"id": "test_044", "gold": "neg", "pred": "neg", "raw": "Negative. Item arrived damaged. Lace sewn visibly flawed."}
+{"id": "test_045", "gold": "neg", "pred": "neg", "raw": "Negative. Customer waited 2+ months for dress, did not receive. Opened dispute. Seller stalled 4 days, repeated \"wait more\", \"honest\", \"sent it\". Offered to send another if dress not arrived. Ignored customer replies. Seller accepted dispute after 5 days."}
+{"id": "test_046", "gold": "neg", "pred": "neg", "raw": "Negative. Quality bad. Disappointed purchase."}
+{"id": "test_047", "gold": "neg", "pred": "neg", "raw": "Negative. Address error unacceptable."}
+{"id": "test_048", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview says: Ordered L for 171cm height. Sleeves too short. Jacket fits like for a teen. Size chart wrong."}
+{"id": "test_049", "gold": "pos", "pred": "neu", "raw": "Neutral. Reviewer likes robe (\"хороший халатик\"). Unsure about post-wash state (\"посмотрю как будет \"себя чувствовать\"после стирки\"). Shipping slow (\"шел полтора месяца\")."}
+{"id": "test_050", "gold": "neg", "pred": "neg", "raw": "Negative. Clothes okay for forest, bike. Fit, color good. Price too high. Worth 170 rub."}
+{"id": "test_051", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReviewer unhappy with appearance, fabric, color, and fit.\nSpecific fit issues: tight in bust, loose in waist.\nMeasurements confirm sizing discrepancy."}
+{"id": "test_052", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Took a long time to arrive, but no big deal. Dress turned out too small, it squeezed me all over. Fabric very thin, electrifies and shows through. Maybe with black tights it won't be so bad.\"\n\nDress too small, fabric thin, electrifies, shows through. These are negative points. \"T"}
+{"id": "test_053", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: Delivery to Tatarstan took just under a month. Well packaged. Size-wise, a bit too big. Took L for my 80/65 based on reviews. Lots of loose threads. Arrived defective, very unhappy. Poorly stitched, and in a visible spot on the shoulder. Will have to take it to be restitched. Disa"}
+{"id": "test_054", "gold": "neg", "pred": "neg", "raw": "Negative. Fabric quality bad. Itchy. Thin, see-through. Bad seams, loose threads. Overpriced. Collar wrong. Size M fits 86, 62, 92, 46kg. Do not recommend."}
+{"id": "test_055", "gold": "neu", "pred": "neg", "raw": "Negative. \"товар не тянется\" means \"product does not stretch\". Clothing needs stretch."}
+{"id": "test_056", "gold": "pos", "pred": "pos", "raw": "Positive. Review says \"In reality, even better than in the picture. Looks great.\""}
+{"id": "test_057", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nLong shipping. Wrong size. Too small. Velcro bad. Falls off."}
+{"id": "test_058", "gold": "neg", "pred": "neg", "raw": "Negative. Item arrived with large hole in lace. Fabric pull center front of top. Why send known defective item?"}
+{"id": "test_059", "gold": "neg", "pred": "neg", "raw": "Negative. Order not received. Tracking failed. Waited 4 months."}
+{"id": "test_060", "gold": "neg", "pred": "neg", "raw": "Negative. Item not received, money not returned even via dispute."}
+{"id": "test_061", "gold": "pos", "pred": "pos", "raw": "Positive. Review praises quality, warmth, and brightness. User happy despite no prior reviews."}
+{"id": "test_062", "gold": "neg", "pred": "neg", "raw": "Negative. Skirt too short. Unwearable."}
+{"id": "test_063", "gold": "neg", "pred": "neg", "raw": "Negative. Blouse too sheer. Not worth money. Disappointed."}
+{"id": "test_064", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Sweater sewn crooked. In front, where the lace lies on the fabric, the fabric goes askew, a seam is visible on the chest that should be inside. But the fabric itself is pleasant, will have to redo((\""}
+{"id": "test_065", "gold": "neg", "pred": "neg", "raw": "Negative. Reviewer did not like item."}
+{"id": "test_066", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: Size not match, seams crooked, polyester unpleasant."}
+{"id": "test_067", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer likes shirt, quality, size, delivery, seller. Recommends purchase."}
+{"id": "test_068", "gold": "pos", "pred": "pos", "raw": "Positive. Review is \"I liked them very much.\""}
+{"id": "test_069", "gold": "pos", "pred": "pos", "raw": "Positive. Review says socks match photo, are soft."}
+{"id": "test_070", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReview: \"Order arrived quickly! The top is good, no flaws! I really liked it, only I would have taken a size smaller, ordered M, very spacious, for my M I could order S!\"\n\nSentiment: Positive.\nReason: Customer liked the item (\"good\", \"no flaws\", \"really liked it\").\nMinor negative: Item wa"}
+{"id": "test_071", "gold": "pos", "pred": "pos", "raw": "Positive. Fabric light, airy. Wear with pleasure. Good for summer."}
+{"id": "test_072", "gold": "neg", "pred": "neg", "raw": "Negative. Garment poorly sewn. Uneven lengths. Will not wear."}
+{"id": "test_073", "gold": "neg", "pred": "neg", "raw": "Negative. Sleeve width uneven. One sleeve fits arm, other does not."}
+{"id": "test_074", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nDress has mixed impression. Pretty, nice feel. Size S (84-61-88) too small. Need larger size. Neck tight, hard to put on."}
+{"id": "test_075", "gold": "pos", "pred": "pos", "raw": "Positive. Good blouse. Thanks."}
+{"id": "test_076", "gold": "neu", "pred": "neu", "raw": "Neutral.\n\nJacket okay. Not like photo. Quality good, not fitted like photo. Faux fur looks good. Color off-white, not white. Will wear. Fits. Expectations different. Not returning."}
+{"id": "test_077", "gold": "neg", "pred": "neg", "raw": "Negative. Wrong item, wrong size. Quality good."}
+{"id": "test_078", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReview: Shirt excellent, fit at hips. Hips 110 cm. Sewn well, fabric a bit thin, but for summer just right. Will order more."}
+{"id": "test_079", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview says scarf not for winter. Thin. For spring, early autumn. Color pale. Synthetic, though soft. Price okay, but no delight."}
+{"id": "test_080", "gold": "neg", "pred": "neg", "raw": "Negative. Review is Russian for \"Never arrived\"."}
+{"id": "test_081", "gold": "pos", "pred": "pos", "raw": "Positive. Review states \"excellent, true to size, cheaper than in the Moscow store, satisfied. Seller is communicative, answers questions immediately, recommend.\""}
+{"id": "test_082", "gold": "pos", "pred": "pos", "raw": "Positive. Review says \"liked blouse very much\", \"everything according to description\", \"delivery very fast\". Thanks seller."}
+{"id": "test_083", "gold": "neg", "pred": "neg", "raw": "Negative. Seller awful. Contact poor. Excuses stupid. No socks, no money. Do not buy."}
+{"id": "test_084", "gold": "neg", "pred": "neg", "raw": "Negative. Item not received. Textile keychain instead of cardigan. Requested refund."}
+{"id": "test_085", "gold": "pos", "pred": "neg", "raw": "Negative.\n\nGood quality. Too short for 167cm height. Sleeve length good. Ordered M for 44-46 size, almost tight."}
+{"id": "test_086", "gold": "neg", "pred": "neg", "raw": "Negative. Reviewer calls item \"cheap stuff\" (\"Дешёвка\"). States it's made of \"ordinary cotton jersey\" (\"обычного х/б трикотажа\"). Claims it won't last past \"first wash\" (\"До первой стирки\"). Gave it away to a large family without trying it on (\"Отдала многодетным, даже мерять не стала\")."}
+{"id": "test_087", "gold": "neu", "pred": "neg", "raw": "Negative. Reviewer paid for alterations."}
+{"id": "test_088", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview says: \"Order arrived fast to Murmansk. Size matches, my height 157, size 42, I ordered S. Fits like in the picture, but the color does not match, arrived dirty yellow. Not a beautiful color.\"\n\nFast arrival, correct size, good fit are positive.\nColor mismatch, ugly color are negativ"}
+{"id": "test_089", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nItem made from swimsuit lining fabric. Color dull, not as pictured. Not a dress."}
+{"id": "test_090", "gold": "pos", "pred": "pos", "raw": "Positive. Item fit. Customer satisfied."}
+{"id": "test_091", "gold": "neu", "pred": "neg", "raw": "Negative. Length 3-4 cm shorter than stated."}
+{"id": "test_092", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReviewer likes pajamas. Fit is good for size 108/90/108, height 180cm. Wants to order smaller size (L, not XL) in different color. Likes them. Husband likes them. Delivery to Crimea took 3 weeks."}
+{"id": "test_093", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Size M does not fit, very small, it looks more like S or even smaller.\"\nSentiment: Negative.\nReason: Customer states size M is too small, comparing it to S or smaller.\nNext step: Analyze other reviews for similar sizing issues."}
+{"id": "test_094", "gold": "neg", "pred": "neg", "raw": "Negative. Seller lied about shipping time and tracking. Dress is like a curtain. Do not recommend."}
+{"id": "test_095", "gold": "neu", "pred": "neg", "raw": "Negative. Fabric not as expected."}
+{"id": "test_096", "gold": "pos", "pred": "pos", "raw": "Positive. Good quality, well-packaged. Slight size issue."}
+{"id": "test_097", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: \"Delivery fast, but didn't like the sweater itself. Ordered S, but sweater is huge, sleeves narrow and short. Absolutely disliked purchase.\"\n\nAnalysis:\n*   \"доставка быстрая\" (delivery fast) - positive aspect.\n*   \"сам свитер не понравился\" (didn't like the sweater itself) - negat"}
+{"id": "test_098", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReview: good quality, vibrant color, pleasant synthetic feel. fabric dense enough, but see-through. for height 175, size L has length to spare, though sleeve is snug. waist too wide, doesn't fit figure, should have taken a size smaller, probably, but sleeve would be short. overall satisfi"}
+{"id": "test_099", "gold": "pos", "pred": "pos", "raw": "Positive. Good quality elastic. Recommend. Thank you."}
+{"id": "test_100", "gold": "neg", "pred": "neg", "raw": "Negative. Stain on sweater. Wash failed. Size wrong."}
+{"id": "test_101", "gold": "neg", "pred": "neg", "raw": "Negative. Fabric thin, legs visible through. Short, like capris, though fit at top is correct."}
+{"id": "test_102", "gold": "neu", "pred": "neg", "raw": "Negative. Review says: \"After first wash, it pilled and got a hole. Feels nice. Sleeves short.\" Pilling and hole = negative."}
+{"id": "test_103", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: \"remained dissatisfied. ordered 5xl and they sent, one can say, a t-shirt. at least it looks like that. probably only suitable for a child, and even then one who is not prone to fullness and is small in height.\"\n\nReason: Customer received wrong size, product looks like t-shirt, on"}
+{"id": "test_104", "gold": "neu", "pred": "neu", "raw": "Neutral.\n\nSkirt not bad. Seller size problem. Size chart mismatch, runs small. Arrived fast."}
+{"id": "test_105", "gold": "neu", "pred": "neg", "raw": "Negative. Color wrong. Softness good. No smell good."}
+{"id": "test_106", "gold": "neg", "pred": "neg", "raw": "Negative. Hat missing. Track not traceable. Seller silent."}
+{"id": "test_107", "gold": "pos", "pred": "neg", "raw": "Negative.\n\nReview says: \"Arrived in two weeks. Pleasant quality. But not cotton. Good print quality and size. Feared ordered XL, but for 46 it's big, though not much.\"\n\nKey negative points:\n*   \"But not cotton\" - expectation mismatch.\n*   \"it's big, though not much\" - size issue.\n\nPositive points (\""}
+{"id": "test_108", "gold": "neg", "pred": "neg", "raw": "Negative. товар не доставлен. заказ оформлен 2.5 месяца назад. продавец деньги не возвращает. два раза открыт спор, ответ тишина. сумма покупки маленькая, но доверие к сайту изменилось."}
+{"id": "test_109", "gold": "pos", "pred": "pos", "raw": "Positive. Review states \"Product matches description. Quality is good.\""}
+{"id": "test_110", "gold": "neu", "pred": "neg", "raw": "Negative. Fabric not liked, synthetic."}
+{"id": "test_111", "gold": "neg", "pred": "neg", "raw": "Negative. Dress too small, ripped, poorly sewn, lace mismatched. Seller unhelpful. AliExpress refunded. Do not recommend dress or seller."}
+{"id": "test_112", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: \"Complete rubbish. For a height of 154 cm, it can be pulled up to the ears. Only suitable for home wear. The fabric is loose synthetics.\"\n\nSentiment: Negative."}
+{"id": "test_113", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReviewer expected little for 600 rubles. Received \"horror\". Fabric: unpleasant stretch. Fit: too short for 177cm height (above ankle). Size M for 69cm bust, 94cm hips: too big. Will not order again. Delivery: 2 weeks to Urals, 7 days stuck in Guangzhou."}
+{"id": "test_114", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview says: \"completely does not match photo, cut is awful. Ordered XXL for 96-75-95 parameters, too big in shoulders, small in bust. Money wasted. Order came fast, delivered home. Did not talk to seller.\"\n\nSentiment: Negative."}
+{"id": "test_115", "gold": "neu", "pred": "neg", "raw": "Negative. Review text \"Не соответствует описанию((\" means \"Does not match description\"."}
+{"id": "test_116", "gold": "pos", "pred": "pos", "raw": "Positive. Review thanks seller, praises fast delivery, good quality, better than expected. Wishes seller good luck."}
+{"id": "test_117", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nItem not quality. Size small. Threads, seams not neat."}
+{"id": "test_118", "gold": "pos", "pred": "pos", "raw": "Positive. Review says \"Look great! Thin but very pleasant.\""}
+{"id": "test_119", "gold": "pos", "pred": "pos", "raw": "Positive.\n\nReview: \"Beautiful warm hat for late autumn. Took for a thin girl of 10 years, a little big, with a braid or tail is normal. Stretches, but I think it won't fit every adult head. Sits like in the picture. The seller sent the order immediately, no smell, daughter likes it. Recommend for te"}
+{"id": "test_120", "gold": "neg", "pred": "neg", "raw": "Negative. Review says \"Small, did not like\"."}
+{"id": "test_121", "gold": "pos", "pred": "pos", "raw": "Positive. Quality good. Color correct. Thanks."}
+{"id": "test_122", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer happy with soft socks, color, and fast shipping. Fits well for size 37."}
+{"id": "test_123", "gold": "pos", "pred": "neg", "raw": "Negative.\n\nReviewer bought green item before, liked it. This item, size M, too short. Gave to friend. Size L, same length as M, too wide in waist. Only fits over sweater."}
+{"id": "test_124", "gold": "pos", "pred": "pos", "raw": "Positive. Review states \"excellent turtleneck\", \"no smell\", \"all seams processed\", \"seller very polite\", \"very happy with purchase\"."}
+{"id": "test_125", "gold": "neu", "pred": "neg", "raw": "Negative. Review says \"thin. and terribly huge.\""}
+{"id": "test_126", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Ordered size S from another seller, it fit perfectly. Here, size S hangs like on a pole. Won't wear it, it's a shame((( Although my size is M, but the delivery was fast.\"\n\nSentiment: Negative.\nReason: Customer states the item did not fit despite ordering the same size as a previo"}
+{"id": "test_127", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nSkirt good. Ordered one size up, tight on hips. Thought it would rip. Need order two sizes up."}
+{"id": "test_128", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nGood quality, seams straight, no threads, bright color, no smell. Size chart wrong. Ordered XL for 46-48, got 50-52. Hangs at shoulders. Disappointed."}
+{"id": "test_129", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: \"Delivery fast, but product does not perform its functions.\"\nSentiment: Negative."}
+{"id": "test_130", "gold": "pos", "pred": "pos", "raw": "Positive. Review matches description. Buyer happy."}
+{"id": "test_131", "gold": "neg", "pred": "neg", "raw": "Negative. Print shifted left, threads hang. Synthetic material. Wearable only on lonely cold night, unseen."}
+{"id": "test_132", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Size S turned out to be small for me, although I am 155 cm. Very upset, as the bodysuit is of very good quality, but the size does not match the description. Delivered quickly.\"\n\nSentiment: Negative.\n\nReason: Customer states size S is too small and they are \"very upset\" due to si"}
+{"id": "test_133", "gold": "neg", "pred": "neg", "raw": "Negative. Item not arrived after 3 months."}
+{"id": "test_134", "gold": "neu", "pred": "neg", "raw": "Negative. Material thin, not for cold. Expected different quality."}
+{"id": "test_135", "gold": "neg", "pred": "neg", "raw": "Negative. Wrong size received. Customer kept item for daughter."}
+{"id": "test_136", "gold": "pos", "pred": "pos", "raw": "Positive. Review short, no issues."}
+{"id": "test_137", "gold": "neu", "pred": "neg", "raw": "Negative. Fabric of jumper not good."}
+{"id": "test_138", "gold": "neg", "pred": "neg", "raw": "Negative.\n\nReview: \"Jacket too big for my S, wrinkled seams, rough fabric, un-wrapped hardware. Unwearable. Opened dispute, got $20 back because I didn't return it. Thanks for that.\"\n\nSentiment: Negative."}
+{"id": "test_139", "gold": "pos", "pred": "neg", "raw": "Negative.\n\nReason: Reviewer notes a flaw in sweater construction (unstretched thread at hem) and potential snagging on sleeves.\n\nNext step: Analyze specific product details for potential improvements."}
+{"id": "test_140", "gold": "neg", "pred": "neg", "raw": "Negative. Reviewer advises against ordering. Photos show flaws."}
+{"id": "test_141", "gold": "neu", "pred": "neg", "raw": "Negative. Customer ordered L based on reviews, but wears S and is upset. Should have ordered S or M."}
+{"id": "test_142", "gold": "neu", "pred": "neg", "raw": "Negative. Shape wrong. Seams inaccurate."}
+{"id": "test_143", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReview: \"Ordered blue with daisies six months ago. Size and color matched picture. New tank top is large. Color not as expected: picture showed black, received blue. Threads everywhere.\""}
+{"id": "test_144", "gold": "neu", "pred": "neg", "raw": "Negative.\n\nReviewer says \"красивый\" (beautiful). Buys M. Inserts thick. Small area. 75c, 80b not fit. Gaps from inserts. Removed inserts. Zipper bad quality. Unzipped often. Broke."}
+{"id": "test_145", "gold": "neg", "pred": "neg", "raw": "Negative. Leggings very thin. Photo looked thicker."}
+{"id": "test_146", "gold": "neu", "pred": "neg", "raw": "Negative. Item arrived defective, small hole on sleeve. Opened dispute. AliExpress decided to return goods, refund money. Did not send item back, return shipping costs ~450 RUB."}
+{"id": "test_147", "gold": "pos", "pred": "pos", "raw": "Positive. Reviewer happy with clothing. Mentions fast shipping, good material, color, fit, and comfort."}
+{"id": "test_148", "gold": "pos", "pred": "pos", "raw": "Positive. Skirt good. For size 46 took XL. Arrived in three weeks."}
+{"id": "test_149", "gold": "pos", "pred": "neu", "raw": "Neutral.\n\nGood sweater, warm. Color not match picture. Delivery 2 weeks. Overall happy with purchase."}

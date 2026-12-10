@@ -1,0 +1,6 @@
+openai>=2.0
+gepa==0.1.4
+pandas
+matplotlib
+scikit-learn
+tabulate
